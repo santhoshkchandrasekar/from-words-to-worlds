@@ -1,0 +1,61 @@
+labeller,item,thing,answer,position,seconds
+Mukul,A01,tv,no,20,2.3
+Mukul,A02,boat,no,17,1.9
+Mukul,A03,toilet,no,34,1.7
+Mukul,A04,cup,no,44,1.7
+Mukul,A05,stop sign,unsure,43,5.1
+Mukul,A06,person,yes,11,11.0
+Mukul,A07,toilet,unsure,54,2.5
+Mukul,A08,banana,unsure,60,2.5
+Mukul,A09,stop sign,no,59,1.6
+Mukul,A10,toaster,no,9,3.1
+Mukul,A11,cake,unsure,55,2.9
+Mukul,A12,car,no,3,1.7
+Mukul,A13,chair,unsure,50,2.5
+Mukul,A14,person,no,32,5.9
+Mukul,A15,sandwich,unsure,51,3.8
+Mukul,A16,remote,unsure,39,1.9
+Mukul,A17,bed,unsure,10,3.8
+Mukul,A18,car,unsure,45,2.3
+Mukul,A19,person,unsure,40,3.2
+Mukul,A20,bench,unsure,36,2.2
+Mukul,A21,dog,no,1,12.0
+Mukul,A22,bird,no,2,7.0
+Mukul,A23,microwave,yes,31,1.4
+Mukul,A24,bowl,yes,48,8.3
+Mukul,A25,sink,unsure,41,13.3
+Mukul,A26,car,no,13,2.3
+Mukul,A27,bowl,no,53,1.1
+Mukul,A28,person,no,22,3.2
+Mukul,A29,person,no,28,2.1
+Mukul,A30,person,no,30,2.0
+Mukul,A31,sink,no,15,1.2
+Mukul,A32,banana,unsure,5,3.0
+Mukul,A33,parking meter,unsure,37,5.4
+Mukul,A34,person,no,23,2.6
+Mukul,A35,remote,no,7,2.7
+Mukul,A36,horse,yes,18,3.7
+Mukul,A37,car,unsure,12,2.1
+Mukul,A38,vase,no,4,14.1
+Mukul,A39,tv,no,19,4.6
+Mukul,A40,dog,no,58,9.1
+Mukul,A41,person,yes,49,4.2
+Mukul,A42,clock,no,57,4.0
+Mukul,A43,bed,unsure,35,7.3
+Mukul,A44,person,no,14,2.0
+Mukul,A45,fire hydrant,no,16,2.8
+Mukul,A46,motorcycle,no,38,4.2
+Mukul,A47,bed,unsure,25,2.5
+Mukul,A48,cup,unsure,6,2.9
+Mukul,A49,knife,unsure,8,3.1
+Mukul,A50,remote,no,26,2.2
+Mukul,A51,bed,no,56,1.5
+Mukul,A52,frisbee,unsure,21,2.9
+Mukul,A53,fire hydrant,no,46,2.6
+Mukul,A54,clock,unsure,24,2.1
+Mukul,A55,toilet,no,27,1.3
+Mukul,A56,remote,no,52,5.4
+Mukul,A57,oven,no,33,1.8
+Mukul,A58,train,no,47,2.7
+Mukul,A59,bed,unsure,29,2.4
+Mukul,A60,bench,unsure,42,12.3

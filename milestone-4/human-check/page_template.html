@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ink-Clock picture check</title>
+<style>
+:root{--ink:#1B1712;--paper:#F3F0EA;--rust:#A84A22;--indigo:#2F4A7A;--line:#d8d2c6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Georgia,"Times New Roman",serif}
+main{max-width:640px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:28px;margin:0 0 6px;font-weight:600}
+p{margin:10px 0}
+.small{font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#6b6358}
+input[type=text]{font:inherit;padding:10px 12px;border:1px solid var(--ink);background:#fff;width:100%;border-radius:4px}
+button{font:600 16px/1 system-ui,sans-serif;padding:14px 18px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:4px;cursor:pointer}
+button:hover{background:#ebe6dc}
+button.go{background:var(--ink);color:var(--paper)}
+button.picked{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+button:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+.row{display:flex;gap:10px;margin-top:14px}
+.row button{flex:1}
+#pic{display:block;width:100%;max-width:512px;margin:14px auto 0;border:1px solid var(--line);background:#fff}
+#q{font-size:23px;margin:16px 0 0;text-align:center}
+#q b{color:var(--rust)}
+.bar{height:5px;background:var(--line);margin:10px 0 0}
+.bar i{display:block;height:5px;background:var(--rust);width:0}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.nav button{padding:9px 13px;font-weight:500;font-size:14px}
+[hidden]{display:none!important}
+ol{padding-left:22px}
+</style>
+</head>
+<body>
+<main>
+<section id="start">
+  <h1>Ink-Clock picture check</h1>
+  <p>You will see 60 generated pictures, one at a time. Each comes with one question: is a named thing in the picture? It takes about eight minutes.</p>
+  <ol>
+    <li>Answer from what you can see. A thing counts if you would point at it and name it without being told it is there. Part of it showing is enough. A blob that could be anything is a No.</li>
+    <li>Use "Can't tell" only when you are stuck between Yes and No.</li>
+    <li>Please do it alone, and do not compare answers with the others until all four of us are done.</li>
+    <li>At the end, press Download and send the file to Santhosh.</li>
+  </ol>
+  <p><label for="who">Your first name</label></p>
+  <input type="text" id="who" autocomplete="off" maxlength="30">
+  <div class="row"><button class="go" id="begin">Begin</button></div>
+  <p class="small">Shortcuts: Y yes, N no, U can't tell, left arrow goes back. Your answers stay in this browser until you download them.</p>
+</section>
+
+<section id="work" hidden>
+  <div class="small"><span id="count"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <img id="pic" alt="Generated picture to check">
+  <p id="q"></p>
+  <div class="row">
+    <button data-a="yes">Yes (Y)</button>
+    <button data-a="no">No (N)</button>
+    <button data-a="unsure">Can't tell (U)</button>
+  </div>
+  <div class="nav"><button id="back">Back</button><span class="small" id="left"></span></div>
+</section>
+
+<section id="done" hidden>
+  <h1>All 60 done. Thank you.</h1>
+  <p>Press Download and send the file to Santhosh. If nothing downloads, copy the text in the box and send that.</p>
+  <div class="row"><button class="go" id="dl">Download my answers</button><button id="review">Go back and review</button></div>
+  <p><textarea id="csv" readonly rows="8" style="width:100%;font:12px ui-monospace,Menlo,Consolas,monospace"></textarea></p>
+</section>
+</main>
+<script>
+var ITEMS = /*ITEMS*/[];
+var S = {who:"", order:[], ans:{}, i:0, t0:0};
+var STORE = "inkclock-audit-v1";
+function $(id){return document.getElementById(id)}
+function rng(seed){var h=2166136261;for(var c=0;c<seed.length;c++){h^=seed.charCodeAt(c);h=Math.imul(h,16777619)}
+  return function(){h+=0x6D2B79F5;var t=h;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+function shuffle(n,seed){var r=rng(seed),a=[];for(var i=0;i<n;i++)a.push(i);
+  for(var j=n-1;j>0;j--){var m=Math.floor(r()*(j+1));var t=a[j];a[j]=a[m];a[m]=t}return a}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
+function article(w){return /^[aeiou]/i.test(w)?"an":"a"}
+function answered(){var n=0;for(var id in S.ans)n++;return n}
+function show(){
+  if(S.i>=ITEMS.length){finish();return}
+  $("start").hidden=true;$("done").hidden=true;$("work").hidden=false;
+  var it=ITEMS[S.order[S.i]];
+  $("pic").src="data:image/jpeg;base64,"+it.img;
+  $("q").innerHTML="Is there "+article(it.thing)+" <b>"+it.thing+"</b> in this picture?";
+  $("count").textContent="Picture "+(S.i+1)+" of "+ITEMS.length;
+  $("prog").style.width=(100*S.i/ITEMS.length)+"%";
+  $("left").textContent=answered()+" answered";
+  var bs=document.querySelectorAll("[data-a]");
+  for(var b=0;b<bs.length;b++)bs[b].className=(S.ans[it.id]&&S.ans[it.id].a===bs[b].getAttribute("data-a"))?"picked":"";
+  $("back").disabled=S.i===0;S.t0=Date.now();
+}
+function answer(a){
+  if($("work").hidden)return;
+  var it=ITEMS[S.order[S.i]];
+  S.ans[it.id]={a:a,pos:S.i+1,ms:Date.now()-S.t0};S.i++;save();show();
+}
+function csvText(){
+  var rows=["labeller,item,thing,answer,position,seconds"];
+  for(var i=0;i<ITEMS.length;i++){var it=ITEMS[i],r=S.ans[it.id];
+    if(r)rows.push([S.who,it.id,it.thing,r.a,r.pos,(r.ms/1000).toFixed(1)].join(","))}
+  return rows.join("\n")+"\n";
+}
+function finish(){
+  $("work").hidden=true;$("start").hidden=true;$("done").hidden=false;$("csv").value=csvText();
+}
+$("begin").onclick=function(){
+  var w=$("who").value.trim().replace(/[^A-Za-z0-9 _.]/g,"").replace(/\s+/g,"_");
+  if(!w){$("who").focus();return}
+  var old=null;try{old=JSON.parse(localStorage.getItem(STORE)||"null")}catch(e){}
+  if(old&&old.who===w&&old.order&&old.order.length===ITEMS.length){S=old}
+  else{S={who:w,order:shuffle(ITEMS.length,w.toLowerCase()),ans:{},i:0,t0:0}}
+  save();show();
+};
+var bs=document.querySelectorAll("[data-a]");
+for(var b=0;b<bs.length;b++)bs[b].onclick=function(){answer(this.getAttribute("data-a"))};
+$("back").onclick=function(){if(S.i>0){S.i--;save();show()}};
+$("review").onclick=function(){S.i=0;save();show()};
+$("dl").onclick=function(){
+  var blob=new Blob([csvText()],{type:"text/csv"});var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="audit_"+S.who+".csv";document.body.appendChild(a);a.click();a.remove();
+};
+document.addEventListener("keydown",function(e){
+  var c=e.code;
+  if(e.target.tagName==="INPUT"){if(c==="Enter")$("begin").click();return}
+  if(e.target.tagName==="TEXTAREA")return;
+  if(c==="KeyY")answer("yes");else if(c==="KeyN")answer("no");else if(c==="KeyU")answer("unsure");
+  else if(c==="ArrowLeft"&&!$("work").hidden)$("back").click();
+});
+</script>
+</body>
+</html>

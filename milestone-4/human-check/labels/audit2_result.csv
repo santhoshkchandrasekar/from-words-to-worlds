@@ -1,0 +1,41 @@
+item,stratum,thing,m2_present,vqa_present,vqa,Mukul,Praniti,Tanmayi,majority
+B01,rescue_owl_only,car,1,1,0.728584,no,no,no,no
+B02,absent_vqa_yes,bird,0,1,0.806471,no,no,no,no
+B03,rescue_owl_only,refrigerator,1,0,0.431611,no,no,no,no
+B04,rescue_owl_only,toothbrush,1,0,0.286504,no,no,no,no
+B05,rescue_frcnn,person,1,1,0.985819,unsure,no,unsure,no
+B06,rescue_owl_only,bench,1,1,0.802357,no,no,yes,no
+B07,rescue_frcnn,person,1,1,0.96811,unsure,unsure,unsure,tie
+B08,rescue_owl_only,airplane,1,0,0.438478,no,no,no,no
+B09,absent_vqa_no,bird,0,0,0.079558,no,no,no,no
+B10,rescue_frcnn,person,1,1,0.942572,yes,no,no,no
+B11,rescue_frcnn,car,1,1,0.88851,unsure,yes,yes,yes
+B12,absent_vqa_no,train,0,0,0.327309,no,no,no,no
+B13,rescue_owl_only,stop sign,1,0,0.458707,no,no,unsure,no
+B14,rescue_frcnn,fire hydrant,1,1,0.964218,unsure,yes,yes,yes
+B15,rescue_owl_only,sandwich,1,1,0.612777,yes,no,yes,yes
+B16,absent_vqa_yes,sink,0,1,0.980684,no,unsure,no,no
+B17,rescue_frcnn,knife,1,1,0.793347,unsure,no,yes,tie
+B18,rescue_frcnn,train,1,1,0.981077,yes,yes,yes,yes
+B19,rescue_frcnn,motorcycle,1,1,0.758384,unsure,yes,yes,yes
+B20,rescue_frcnn,boat,1,1,0.966531,unsure,yes,no,tie
+B21,rescue_owl_only,spoon,1,0,0.353785,no,no,no,no
+B22,absent_vqa_yes,dog,0,1,0.833062,no,no,no,no
+B23,rescue_frcnn,clock,1,1,0.996048,unsure,yes,yes,yes
+B24,rescue_frcnn,train,1,0,0.355996,no,no,no,no
+B25,absent_vqa_no,car,0,0,0.45422,no,no,no,no
+B26,rescue_owl_only,carrot,1,1,0.512742,unsure,unsure,unsure,tie
+B27,rescue_owl_only,oven,1,1,0.689737,no,no,no,no
+B28,rescue_frcnn,person,1,1,0.95578,no,unsure,yes,tie
+B29,rescue_owl_only,book,1,1,0.98105,yes,yes,yes,yes
+B30,absent_vqa_no,bottle,0,0,0.495034,no,no,no,no
+B31,rescue_frcnn,cat,1,1,0.992809,unsure,no,yes,tie
+B32,rescue_owl_only,umbrella,1,1,0.949646,no,no,unsure,no
+B33,rescue_owl_only,stop sign,1,0,0.466333,unsure,unsure,unsure,tie
+B34,rescue_frcnn,person,1,1,0.974542,yes,yes,yes,yes
+B35,absent_vqa_no,person,0,0,0.126849,no,no,no,no
+B36,rescue_owl_only,baseball bat,1,1,0.877478,unsure,no,no,no
+B37,absent_vqa_yes,bed,0,1,0.924341,unsure,no,no,no
+B38,absent_vqa_yes,suitcase,0,1,0.547853,no,no,no,no
+B39,rescue_owl_only,person,1,1,0.831259,unsure,unsure,unsure,tie
+B40,rescue_frcnn,bottle,1,1,0.847808,yes,yes,yes,yes

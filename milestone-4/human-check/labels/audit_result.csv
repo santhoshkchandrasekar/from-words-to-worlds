@@ -1,0 +1,61 @@
+item,stratum,thing,m2_present,vqa_present,vqa,Mukul,Praniti,Tanmayi,majority
+A01,disagree,tv,0,1,0.601778,no,no,no,no
+A02,disagree,boat,0,1,0.724948,no,no,no,no
+A03,disagree,toilet,0,1,0.797851,no,no,no,no
+A04,disagree,cup,0,1,0.583291,no,no,no,no
+A05,disagree,stop sign,0,1,0.560201,unsure,no,unsure,no
+A06,both_present,person,1,1,0.982156,yes,yes,yes,yes
+A07,both_absent,toilet,0,0,0.379554,unsure,no,no,no
+A08,disagree,banana,0,1,0.973821,unsure,no,no,no
+A09,disagree,stop sign,0,1,0.523964,no,unsure,no,no
+A10,disagree,toaster,0,1,0.722651,no,no,unsure,no
+A11,both_absent,cake,0,0,0.207947,unsure,no,no,no
+A12,disagree,car,0,1,0.537235,no,no,no,no
+A13,disagree,chair,0,1,0.957572,unsure,no,unsure,no
+A14,disagree,person,0,1,0.719965,no,no,no,no
+A15,disagree,sandwich,0,1,0.959053,unsure,no,yes,tie
+A16,disagree,remote,0,1,0.75481,unsure,no,no,no
+A17,disagree,bed,0,1,0.981549,unsure,unsure,yes,yes
+A18,disagree,car,0,1,0.95192,unsure,yes,yes,yes
+A19,disagree,person,0,1,0.819771,unsure,no,no,no
+A20,disagree,bench,0,1,0.944853,unsure,unsure,yes,yes
+A21,disagree,dog,0,1,0.506547,no,no,no,no
+A22,disagree,bird,0,1,0.523213,no,no,no,no
+A23,both_present,microwave,1,1,0.995357,yes,yes,yes,yes
+A24,disagree,bowl,0,1,0.788669,yes,unsure,yes,yes
+A25,disagree,sink,0,1,0.672004,unsure,no,no,no
+A26,disagree,car,0,1,0.91776,no,no,no,no
+A27,both_absent,bowl,0,0,0.131171,no,no,no,no
+A28,disagree,person,0,1,0.622546,no,no,no,no
+A29,disagree,person,0,1,0.539888,no,no,no,no
+A30,disagree,person,0,1,0.77195,no,no,unsure,no
+A31,disagree,sink,0,1,0.903335,no,no,no,no
+A32,disagree,banana,0,1,0.953477,unsure,no,no,no
+A33,disagree,parking meter,0,1,0.986903,unsure,yes,yes,yes
+A34,both_absent,person,0,0,0.142879,no,no,no,no
+A35,disagree,remote,0,1,0.934577,no,no,no,no
+A36,both_present,horse,1,1,0.997638,yes,yes,yes,yes
+A37,disagree,car,0,1,0.941411,unsure,unsure,yes,yes
+A38,disagree,vase,0,1,0.689938,no,no,no,no
+A39,both_absent,tv,0,0,0.200011,no,no,no,no
+A40,disagree,dog,0,1,0.779175,no,no,no,no
+A41,both_present,person,1,1,0.992899,yes,yes,yes,yes
+A42,disagree,clock,0,1,0.54154,no,no,no,no
+A43,both_present,bed,1,1,0.946976,unsure,yes,yes,yes
+A44,both_absent,person,0,0,0.13733,no,no,no,no
+A45,disagree,fire hydrant,0,1,0.649334,no,no,no,no
+A46,disagree,motorcycle,0,1,0.589924,no,no,unsure,no
+A47,disagree,bed,0,1,0.934292,unsure,no,unsure,no
+A48,disagree,cup,0,1,0.667437,unsure,no,no,no
+A49,disagree,knife,0,1,0.820094,unsure,no,unsure,no
+A50,disagree,remote,0,1,0.524903,no,no,no,no
+A51,disagree,bed,0,1,0.710937,no,no,no,no
+A52,disagree,frisbee,0,1,0.5784,unsure,no,no,no
+A53,disagree,fire hydrant,0,1,0.565055,no,no,no,no
+A54,disagree,clock,0,1,0.991355,unsure,unsure,no,no
+A55,disagree,toilet,0,1,0.518788,no,no,no,no
+A56,disagree,remote,0,1,0.684576,no,no,no,no
+A57,disagree,oven,0,1,0.60168,no,no,no,no
+A58,disagree,train,0,1,0.667629,no,no,no,no
+A59,both_present,bed,1,1,0.984406,unsure,yes,yes,yes
+A60,disagree,bench,0,1,0.975688,unsure,no,yes,tie
