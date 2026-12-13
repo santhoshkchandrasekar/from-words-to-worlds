@@ -43,6 +43,7 @@ On a GPU with the packages in `requirements.txt` (we used an RTX 5070 Laptop, Py
 | `scripts/m3_vqa.py check \| e2 \| e3 \| shares` | laptop, `vqa` environment | VQAScore on objects | 66 min |
 | `scripts/m3_vqa_e1.py score \| compare` | laptop, `vqa` environment | VQAScore on whole captions for E1 | 50 min |
 | `scripts/m3_futures_vqa.py` | laptop CPU | E2 readings under both judges | 1 min |
+| `scripts/m3_h2_vqa.py` | laptop CPU | E2's H2 under both judges, added for the final report | minutes |
 | `scripts/m3_p1_lora.py prepare \| classifier-check \| train \| generate \| evaluate` | laptop | E5: four LoRAs, 400 pictures, the classifier's verdicts | 40 min train, 50 min paint |
 | `scripts/m3_pack.py` | laptop | packs the four test runs for the shared Drive | minutes |
 
@@ -78,6 +79,7 @@ Intervals are 2,000 bootstrap resamples of captions (prompts for the stress set 
 | `scripts/m3_generate.py` | the shared generation script (all four text inputs, shards, resume, one log row per picture) |
 | `scripts/m3_futures.py` | E2: select, paint, judge, score, analyze |
 | `scripts/m3_futures_vqa.py` | E2 readings under the M2 rule and under VQAScore |
+| `scripts/m3_h2_vqa.py` | E2's H1 to H3 rerun with VQAScore as the judge, everything else held fixed (added for the final report) |
 | `scripts/m3_stress.py` | stress prompts under the protocol: generate, score, analyze |
 | `scripts/m3_vqa.py` | VQAScore on objects for E2 and E3 |
 | `scripts/m3_vqa_e1.py` | VQAScore on whole captions for E1, and the paired comparisons |
@@ -99,6 +101,7 @@ Intervals are 2,000 bootstrap resamples of captions (prompts for the stress set 
 | `Results/m3_stress/by_family.csv`, `summary.json` | pass rates per model and family with intervals, the Milestone 2 baseline and the paired differences from CLIP |
 | `Results/m3_vqa/e2_vqa.csv`, `e3_vqa.csv` | VQAScore per object on every E2 original and future, and every E3 painting |
 | `Results/m3_vqa/e2_readings.json` | E2's H1, H3 and H4 and the six-future rescue rate under both judges |
+| `Results/m3_vqa/e2_h2_both_judges.json` | H1 to H3 under both judges with the registered tests; the M2-rule run reproduces `summary.json` (added for the final report) |
 | `Results/m3_vqa/check.json`, `shares.json` | the 20-object sanity check and timing; share present by VQAScore beside the M2 rule |
 | `Results/m3_vqa/e1_vqa_clip.csv`, `e1_vqa_clip-connector.csv`, `e1_vqa_bert.csv`, `e1_vqa_t5.csv` | VQAScore per `eval_500` picture and model |
 | `Results/m3_vqa/e1_readings_vqascore.csv`, `e1_vqa_summary.json`, `e1_vqa_timing.json` | the four paired comparisons in the group's readings format, means, counts and timing |
