@@ -1,6 +1,8 @@
 # OurGlass
 
-OurGlass is the live demo of [Time Travel Inside a Diffusion Model](../README.md). You type a sentence, Stable Diffusion 1.5 paints it in 30 steps while you watch, and our judge marks any object the sentence names that went missing. Then you can go back: scroll through the steps, comment from any step to carry the painting on with a new sentence, or type `#fastforward` to draw six futures from one step and see which of them bring the object back. It is open to anyone at **[ourglass.fly.dev](https://ourglass.fly.dev)**.
+OurGlass is the live demo of [Time Travel Inside a Diffusion Model](../README.md). You type a sentence, Stable Diffusion 1.5 paints it in 30 steps while you watch, and our judge marks any object the sentence names that went missing. Then you can go back: scroll through the steps, comment from any step to carry the painting on with a new sentence, or type `#fastforward` to draw six futures from one step and see which of them bring the object back. It is open to anyone at **[ourglass.fly.dev](https://ourglass.fly.dev)**, and the [demo video](https://youtu.be/f9m4DTzvwEU) (4:45) shows it end to end.
+
+<p align="center"><img src="../assets/ourglass-forming.jpg" height="320" alt="OurGlass on a computer, painting a bird and a clock in a garden at step 21 of 30: the narrator on the left says Now the details: texture, light, edges, and the timeline below shows 7% noise left."> <img src="../assets/ourglass-phone.jpg" height="320" alt="The phone edition after the same pour: The bird is missing. Rewind and try a rescue."></p>
 
 This folder holds the model server, the pages exactly as deployed, and everything we used to put them online.
 

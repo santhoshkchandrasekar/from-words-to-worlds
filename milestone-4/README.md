@@ -5,7 +5,10 @@ Part of [Time Travel Inside a Diffusion Model](../README.md).
 | | |
 |---|---|
 | Final report | [`IE7615_P2_Final_Group7_report.pdf`](IE7615_P2_Final_Group7_report.pdf): 8 pages in the IEEE conference format, with the ethical considerations in Section VI |
+| Slides | [`IE7615_P2_Final_Group7_slides.pdf`](IE7615_P2_Final_Group7_slides.pdf): the 19 slides of our final presentation |
 | Live demo | [ourglass.fly.dev](https://ourglass.fly.dev), with its code in [`ourglass/`](../ourglass) |
+| Demo video | [youtu.be/f9m4DTzvwEU](https://youtu.be/f9m4DTzvwEU): a 4:45 walkthrough of OurGlass |
+| Gallery | [`gallery/`](gallery): 299 pictures in nine sets, the clearest example of each result, the final model's best pictures and the failures that taught us the most, also as a 26-page PDF |
 
 The final report brings the four milestones together: the four text inputs under one protocol, when a named object is lost and whether rewinding saves it, our own objects through LoRA, and what the live demo adds. Every number in it comes from a result file in this repository.
 
