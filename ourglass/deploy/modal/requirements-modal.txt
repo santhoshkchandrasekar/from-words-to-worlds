@@ -1,0 +1,22 @@
+# Same pins as the laptop's w2w env (pip freeze, Dec 10), only what the model server imports, plus the gate.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+diffusers==0.42.1
+transformers==5.22.1
+accelerate==1.15.0
+huggingface_hub==2.4.0
+tokenizers==0.23.3
+safetensors==0.8.0
+peft==0.22.0                # load_lora_weights for the Ours pours (recollect.py)
+lpips==0.1.4
+numpy==2.4.6
+pillow==13.0.0
+scipy==1.17.1
+scikit-learn==1.9.1
+pandas
+requests
+tqdm
+# the gate
+fastapi
+httpx

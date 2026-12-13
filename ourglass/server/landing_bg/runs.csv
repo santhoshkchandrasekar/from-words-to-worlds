@@ -1,0 +1,25 @@
+file,prompt,seed,flagged,seconds
+ink_s0.jpg,"ink slowly blooming in clear water, soft light, minimal, pale background, fine art photograph",0,0,9.85
+ink_s1.jpg,"ink slowly blooming in clear water, soft light, minimal, pale background, fine art photograph",1,0,9.83
+ink_s2.jpg,"ink slowly blooming in clear water, soft light, minimal, pale background, fine art photograph",2,0,9.81
+ink_s3.jpg,"ink slowly blooming in clear water, soft light, minimal, pale background, fine art photograph",3,0,9.78
+wash_s0.jpg,"watercolor wash of deep blue and rust ink on wet paper, abstract, soft edges",0,0,10.0
+wash_s1.jpg,"watercolor wash of deep blue and rust ink on wet paper, abstract, soft edges",1,0,10.41
+wash_s2.jpg,"watercolor wash of deep blue and rust ink on wet paper, abstract, soft edges",2,0,9.93
+wash_s3.jpg,"watercolor wash of deep blue and rust ink on wet paper, abstract, soft edges",3,0,10.18
+glass_s0.jpg,"an antique glass hourglass on a pale linen table, morning light, shallow depth of field",0,0,9.82
+glass_s1.jpg,"an antique glass hourglass on a pale linen table, morning light, shallow depth of field",1,0,9.76
+glass_s2.jpg,"an antique glass hourglass on a pale linen table, morning light, shallow depth of field",2,0,9.7
+glass_s3.jpg,"an antique glass hourglass on a pale linen table, morning light, shallow depth of field",3,0,9.82
+fog_s0.jpg,"fog over still water at dawn, muted tones, minimal",0,0,9.7
+fog_s1.jpg,"fog over still water at dawn, muted tones, minimal",1,0,9.65
+fog_s2.jpg,"fog over still water at dawn, muted tones, minimal",2,0,9.73
+fog_s3.jpg,"fog over still water at dawn, muted tones, minimal",3,0,9.8
+macro_s0.jpg,"macro of ink clouds in water, dark background, cinematic",0,0,9.74
+macro_s1.jpg,"macro of ink clouds in water, dark background, cinematic",1,0,9.67
+macro_s2.jpg,"macro of ink clouds in water, dark background, cinematic",2,0,9.74
+macro_s3.jpg,"macro of ink clouds in water, dark background, cinematic",3,0,9.66
+sand_s0.jpg,"sand falling through an hourglass, soft focus, warm light",0,0,9.75
+sand_s1.jpg,"sand falling through an hourglass, soft focus, warm light",1,0,9.68
+sand_s2.jpg,"sand falling through an hourglass, soft focus, warm light",2,0,9.73
+sand_s3.jpg,"sand falling through an hourglass, soft focus, warm light",3,0,9.68

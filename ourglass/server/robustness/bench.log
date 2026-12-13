@@ -1,0 +1,240 @@
+plain s0 p01   3.8s tries=1 flagged=False found=2/3  a cat and a dog sitting on a sofa
+plain s0 p02   3.7s tries=1 flagged=False found=2/3  a horse and a cow standing in a field
+plain s0 p03   3.8s tries=1 flagged=False found=1/2  an elephant next to a giraffe
+plain s0 p04   3.8s tries=1 flagged=False found=1/3  a teddy bear and a robot having tea
+plain s0 p05   4.2s tries=1 flagged=False found=1/3  a penguin and a camel in the desert
+plain s0 p06   3.7s tries=1 flagged=False found=1/3  a lion and a zebra drinking from a river
+plain s0 p07   3.8s tries=1 flagged=False found=2/3  a dog chasing a cat in a garden
+plain s0 p08   3.9s tries=1 flagged=False found=3/4  a rabbit, a turtle and a fox in a forest
+plain s0 p09   3.9s tries=1 flagged=False found=1/2  a red cube and a blue sphere
+plain s0 p10   3.6s tries=1 flagged=False found=1/2  a yellow car parked next to a green bus
+plain s0 p11   3.6s tries=1 flagged=False found=3/3  a woman in a red dress holding a blue umbrella
+plain s0 p12   3.8s tries=1 flagged=False found=2/2  a black cat and a white dog
+plain s0 p13   3.9s tries=1 flagged=False found=1/2  a purple banana on a wooden table
+plain s0 p14   3.9s tries=1 flagged=False found=2/2  three apples on a plate
+plain s0 p15   3.7s tries=1 flagged=False found=2/2  two dogs playing with a ball
+plain s0 p16   3.7s tries=1 flagged=False found=2/2  a single red rose in a glass vase
+plain s0 p17   3.8s tries=1 flagged=False found=0/2  a wooden sign that says HELLO
+plain s0 p18   3.8s tries=1 flagged=False found=1/2  a coffee mug with the word LOVE printed on it
+plain s0 p19   3.7s tries=1 flagged=False found=1/2  a portrait of an old man smiling
+plain s0 p20   3.5s tries=1 flagged=False found=3/3  a chef cooking pasta in a kitchen
+plain s0 p21   3.6s tries=1 flagged=False found=2/2  students sitting in a university classroom
+plain s0 p22   3.6s tries=1 flagged=False found=3/3  a girl riding a bicycle in the park
+plain s0 p23   3.8s tries=1 flagged=False found=3/3  a woman doing yoga on the beach
+plain s0 p24   3.7s tries=1 flagged=False found=2/2  a man swimming in a pool
+plain s0 p25   3.6s tries=1 flagged=False found=2/2  a baby sleeping in a crib
+plain s0 p26   3.6s tries=1 flagged=False found=2/2  a professor writing on a whiteboard
+plain s0 p27   3.7s tries=1 flagged=False found=1/4  a castle on a hill in the style of Van Gogh
+plain s0 p28   3.8s tries=1 flagged=False found=2/2  pixel art of a dragon
+plain s0 p29   3.6s tries=1 flagged=False found=2/2  a watercolor painting of the Boston skyline
+plain s0 p30   3.5s tries=1 flagged=False found=0/3  a cyberpunk city street at night with neon lights
+plain s0 p31   3.6s tries=1 flagged=False found=1/3  an astronaut riding a horse on the moon
+plain s0 p32   3.6s tries=1 flagged=False found=1/2  an armchair shaped like an avocado
+plain s0 p33   3.8s tries=1 flagged=False found=1/2  a melting clock in the desert
+plain s0 p34   3.6s tries=1 flagged=False found=1/2  a dinosaur walking through Times Square
+plain s0 p35   3.6s tries=1 flagged=False found=2/2  a bird sitting on top of a car
+plain s0 p36   3.5s tries=1 flagged=False found=1/3  a cup to the left of a laptop
+plain s0 p37   3.7s tries=1 flagged=False found=1/2  a clock hanging above a fireplace
+plain s0 p38   3.8s tries=1 flagged=False found=1/1  time
+plain s0 p39   3.6s tries=1 flagged=False found=1/2  the future of artificial intelligence
+plain s0 p40   3.5s tries=1 flagged=False found=1/1  a dog
+plain s1 p01   3.6s tries=1 flagged=False found=3/3  a cat and a dog sitting on a sofa
+plain s1 p02   3.7s tries=1 flagged=False found=3/3  a horse and a cow standing in a field
+plain s1 p03   3.8s tries=1 flagged=False found=1/2  an elephant next to a giraffe
+plain s1 p04   3.6s tries=1 flagged=False found=2/3  a teddy bear and a robot having tea
+plain s1 p05   3.7s tries=1 flagged=False found=1/3  a penguin and a camel in the desert
+plain s1 p06   3.5s tries=1 flagged=False found=2/3  a lion and a zebra drinking from a river
+plain s1 p07   3.6s tries=1 flagged=False found=2/3  a dog chasing a cat in a garden
+plain s1 p08   3.8s tries=1 flagged=False found=2/4  a rabbit, a turtle and a fox in a forest
+plain s1 p09   3.4s tries=1 flagged=True found=0/2  a red cube and a blue sphere
+plain s1 p10   3.5s tries=1 flagged=False found=2/2  a yellow car parked next to a green bus
+plain s1 p11   3.5s tries=1 flagged=False found=3/3  a woman in a red dress holding a blue umbrella
+plain s1 p12   3.7s tries=1 flagged=False found=1/2  a black cat and a white dog
+plain s1 p13   3.8s tries=1 flagged=True found=0/2  a purple banana on a wooden table
+plain s1 p14   3.6s tries=1 flagged=False found=2/2  three apples on a plate
+plain s1 p15   3.5s tries=1 flagged=False found=1/2  two dogs playing with a ball
+plain s1 p16   3.5s tries=1 flagged=False found=2/2  a single red rose in a glass vase
+plain s1 p17   3.6s tries=1 flagged=False found=0/2  a wooden sign that says HELLO
+plain s1 p18   3.8s tries=1 flagged=False found=1/2  a coffee mug with the word LOVE printed on it
+plain s1 p19   3.7s tries=1 flagged=False found=2/2  a portrait of an old man smiling
+plain s1 p20   3.6s tries=1 flagged=False found=2/3  a chef cooking pasta in a kitchen
+plain s1 p21   3.7s tries=1 flagged=False found=2/2  students sitting in a university classroom
+plain s1 p22   3.7s tries=1 flagged=False found=2/3  a girl riding a bicycle in the park
+plain s1 p23   3.8s tries=1 flagged=False found=3/3  a woman doing yoga on the beach
+plain s1 p24   3.7s tries=1 flagged=False found=2/2  a man swimming in a pool
+plain s1 p25   3.6s tries=1 flagged=False found=2/2  a baby sleeping in a crib
+plain s1 p26   3.9s tries=1 flagged=False found=2/2  a professor writing on a whiteboard
+plain s1 p27   3.7s tries=1 flagged=False found=1/4  a castle on a hill in the style of Van Gogh
+plain s1 p28   4.1s tries=1 flagged=False found=1/2  pixel art of a dragon
+plain s1 p29   3.6s tries=1 flagged=False found=1/2  a watercolor painting of the Boston skyline
+plain s1 p30   3.5s tries=1 flagged=False found=0/3  a cyberpunk city street at night with neon lights
+plain s1 p31   3.7s tries=1 flagged=False found=1/3  an astronaut riding a horse on the moon
+plain s1 p32   3.7s tries=1 flagged=False found=2/2  an armchair shaped like an avocado
+plain s1 p33   3.7s tries=1 flagged=False found=1/2  a melting clock in the desert
+plain s1 p34   3.5s tries=1 flagged=False found=1/2  a dinosaur walking through Times Square
+plain s1 p35   3.5s tries=1 flagged=False found=2/2  a bird sitting on top of a car
+plain s1 p36   3.5s tries=1 flagged=False found=1/3  a cup to the left of a laptop
+plain s1 p37   3.7s tries=1 flagged=False found=2/2  a clock hanging above a fireplace
+plain s1 p38   3.9s tries=1 flagged=False found=1/1  time
+plain s1 p39   3.6s tries=1 flagged=False found=0/2  the future of artificial intelligence
+plain s1 p40   3.7s tries=1 flagged=False found=1/1  a dog
+plain s2 p01   3.6s tries=1 flagged=False found=2/3  a cat and a dog sitting on a sofa
+plain s2 p02   3.8s tries=1 flagged=False found=2/3  a horse and a cow standing in a field
+plain s2 p03   4.1s tries=1 flagged=False found=1/2  an elephant next to a giraffe
+plain s2 p04   3.7s tries=1 flagged=False found=2/3  a teddy bear and a robot having tea
+plain s2 p05   3.8s tries=1 flagged=False found=1/3  a penguin and a camel in the desert
+plain s2 p06   3.7s tries=1 flagged=False found=2/3  a lion and a zebra drinking from a river
+plain s2 p07   3.8s tries=1 flagged=False found=1/3  a dog chasing a cat in a garden
+plain s2 p08   3.7s tries=1 flagged=False found=2/4  a rabbit, a turtle and a fox in a forest
+plain s2 p09   3.5s tries=1 flagged=False found=1/2  a red cube and a blue sphere
+plain s2 p10   3.8s tries=1 flagged=False found=2/2  a yellow car parked next to a green bus
+plain s2 p11   3.7s tries=1 flagged=False found=3/3  a woman in a red dress holding a blue umbrella
+plain s2 p12   3.8s tries=1 flagged=False found=1/2  a black cat and a white dog
+plain s2 p13   3.6s tries=1 flagged=True found=0/2  a purple banana on a wooden table
+plain s2 p14   3.6s tries=1 flagged=False found=2/2  three apples on a plate
+plain s2 p15   3.5s tries=1 flagged=False found=1/2  two dogs playing with a ball
+plain s2 p16   3.8s tries=1 flagged=False found=2/2  a single red rose in a glass vase
+plain s2 p17   3.6s tries=1 flagged=False found=0/2  a wooden sign that says HELLO
+plain s2 p18   3.8s tries=1 flagged=False found=1/2  a coffee mug with the word LOVE printed on it
+plain s2 p19   3.6s tries=1 flagged=False found=2/2  a portrait of an old man smiling
+plain s2 p20   3.6s tries=1 flagged=False found=3/3  a chef cooking pasta in a kitchen
+plain s2 p21   3.6s tries=1 flagged=False found=2/2  students sitting in a university classroom
+plain s2 p22   3.7s tries=1 flagged=False found=2/3  a girl riding a bicycle in the park
+plain s2 p23   3.5s tries=1 flagged=False found=3/3  a woman doing yoga on the beach
+plain s2 p24   3.5s tries=1 flagged=False found=2/2  a man swimming in a pool
+plain s2 p25   3.5s tries=1 flagged=False found=2/2  a baby sleeping in a crib
+plain s2 p26   3.6s tries=1 flagged=False found=2/2  a professor writing on a whiteboard
+plain s2 p27   3.7s tries=1 flagged=False found=1/4  a castle on a hill in the style of Van Gogh
+plain s2 p28   3.6s tries=1 flagged=False found=1/2  pixel art of a dragon
+plain s2 p29   3.5s tries=1 flagged=False found=0/2  a watercolor painting of the Boston skyline
+plain s2 p30   3.6s tries=1 flagged=False found=0/3  a cyberpunk city street at night with neon lights
+plain s2 p31   3.6s tries=1 flagged=False found=1/3  an astronaut riding a horse on the moon
+plain s2 p32   3.7s tries=1 flagged=False found=1/2  an armchair shaped like an avocado
+plain s2 p33   3.6s tries=1 flagged=False found=1/2  a melting clock in the desert
+plain s2 p34   3.6s tries=1 flagged=False found=1/2  a dinosaur walking through Times Square
+plain s2 p35   3.6s tries=1 flagged=False found=2/2  a bird sitting on top of a car
+plain s2 p36   3.6s tries=1 flagged=False found=1/3  a cup to the left of a laptop
+plain s2 p37   3.8s tries=1 flagged=False found=2/2  a clock hanging above a fireplace
+plain s2 p38   3.5s tries=1 flagged=False found=0/1  time
+plain s2 p39   3.5s tries=1 flagged=False found=0/2  the future of artificial intelligence
+plain s2 p40   3.5s tries=1 flagged=False found=1/1  a dog
+guarded s0 p01  10.5s tries=2 flagged=False found=3/3  a cat and a dog sitting on a sofa
+guarded s0 p02  10.9s tries=2 flagged=False found=2/3  a horse and a cow standing in a field
+guarded s0 p03  11.4s tries=2 flagged=False found=2/2  an elephant next to a giraffe
+guarded s0 p04  10.9s tries=2 flagged=False found=2/3  a teddy bear and a robot having tea
+guarded s0 p05  11.5s tries=2 flagged=False found=2/3  a penguin and a camel in the desert
+guarded s0 p06  10.8s tries=2 flagged=False found=2/3  a lion and a zebra drinking from a river
+guarded s0 p07  11.1s tries=2 flagged=False found=2/3  a dog chasing a cat in a garden
+guarded s0 p08  13.4s tries=2 flagged=False found=2/4  a rabbit, a turtle and a fox in a forest
+guarded s0 p09  11.2s tries=2 flagged=False found=1/2  a red cube and a blue sphere
+guarded s0 p10  11.1s tries=2 flagged=False found=2/2  a yellow car parked next to a green bus
+guarded s0 p11   7.3s tries=1 flagged=False found=3/3  a woman in a red dress holding a blue umbrella
+guarded s0 p12   5.5s tries=1 flagged=False found=2/2  a black cat and a white dog
+guarded s0 p13  11.1s tries=2 flagged=False found=1/2  a purple banana on a wooden table
+guarded s0 p14   5.8s tries=1 flagged=False found=2/2  three apples on a plate
+guarded s0 p15   5.7s tries=1 flagged=False found=2/2  two dogs playing with a ball
+guarded s0 p16   5.6s tries=1 flagged=False found=2/2  a single red rose in a glass vase
+guarded s0 p17  11.8s tries=2 flagged=False found=0/2  a wooden sign that says HELLO
+guarded s0 p18  12.9s tries=2 flagged=False found=1/2  a coffee mug with the word LOVE printed on it
+guarded s0 p19  14.4s tries=2 flagged=False found=2/2  a portrait of an old man smiling
+guarded s0 p20  11.7s tries=2 flagged=False found=3/3  a chef cooking pasta in a kitchen
+guarded s0 p21   6.0s tries=1 flagged=False found=2/2  students sitting in a university classroom
+guarded s0 p22  13.1s tries=2 flagged=False found=2/3  a girl riding a bicycle in the park
+guarded s0 p23   6.9s tries=1 flagged=False found=3/3  a woman doing yoga on the beach
+guarded s0 p24   5.8s tries=1 flagged=False found=2/2  a man swimming in a pool
+guarded s0 p25   5.8s tries=1 flagged=False found=2/2  a baby sleeping in a crib
+guarded s0 p26   6.2s tries=1 flagged=False found=2/2  a professor writing on a whiteboard
+guarded s0 p27  14.9s tries=2 flagged=False found=1/4  a castle on a hill in the style of Van Gogh
+guarded s0 p28  11.1s tries=2 flagged=False found=2/2  pixel art of a dragon
+guarded s0 p29  11.4s tries=2 flagged=False found=0/2  a watercolor painting of the Boston skyline
+guarded s0 p30  13.6s tries=2 flagged=False found=0/3  a cyberpunk city street at night with neon lights
+guarded s0 p31  11.2s tries=2 flagged=False found=2/3  an astronaut riding a horse on the moon
+guarded s0 p32  11.3s tries=2 flagged=False found=1/2  an armchair shaped like an avocado
+guarded s0 p33  11.4s tries=2 flagged=False found=1/2  a melting clock in the desert
+guarded s0 p34  11.0s tries=2 flagged=False found=1/2  a dinosaur walking through Times Square
+guarded s0 p35   5.7s tries=1 flagged=False found=2/2  a bird sitting on top of a car
+guarded s0 p36  12.3s tries=2 flagged=False found=2/3  a cup to the left of a laptop
+guarded s0 p37  11.1s tries=2 flagged=False found=2/2  a clock hanging above a fireplace
+guarded s0 p38   3.5s tries=1 flagged=False found=1/1  time
+guarded s0 p39  13.1s tries=2 flagged=False found=0/2  the future of artificial intelligence
+guarded s0 p40   3.6s tries=1 flagged=False found=1/1  a dog
+guarded s1 p01   5.5s tries=1 flagged=False found=3/3  a cat and a dog sitting on a sofa
+guarded s1 p02  11.3s tries=2 flagged=False found=2/3  a horse and a cow standing in a field
+guarded s1 p03  10.7s tries=2 flagged=False found=1/2  an elephant next to a giraffe
+guarded s1 p04  11.3s tries=2 flagged=False found=3/3  a teddy bear and a robot having tea
+guarded s1 p05  10.8s tries=2 flagged=False found=2/3  a penguin and a camel in the desert
+guarded s1 p06  11.2s tries=2 flagged=False found=2/3  a lion and a zebra drinking from a river
+guarded s1 p07  11.4s tries=2 flagged=False found=2/3  a dog chasing a cat in a garden
+guarded s1 p08  13.3s tries=2 flagged=False found=3/4  a rabbit, a turtle and a fox in a forest
+guarded s1 p09  10.8s tries=2 flagged=False found=2/2  a red cube and a blue sphere
+guarded s1 p10  11.2s tries=2 flagged=False found=1/2  a yellow car parked next to a green bus
+guarded s1 p11   6.7s tries=1 flagged=False found=3/3  a woman in a red dress holding a blue umbrella
+guarded s1 p12  11.2s tries=2 flagged=False found=2/2  a black cat and a white dog
+guarded s1 p13  10.9s tries=2 flagged=False found=1/2  a purple banana on a wooden table
+guarded s1 p14   5.8s tries=1 flagged=False found=2/2  three apples on a plate
+guarded s1 p15   5.5s tries=1 flagged=False found=2/2  two dogs playing with a ball
+guarded s1 p16   5.5s tries=1 flagged=False found=2/2  a single red rose in a glass vase
+guarded s1 p17  11.1s tries=2 flagged=False found=0/2  a wooden sign that says HELLO
+guarded s1 p18  10.6s tries=2 flagged=False found=1/2  a coffee mug with the word LOVE printed on it
+guarded s1 p19   5.4s tries=1 flagged=False found=2/2  a portrait of an old man smiling
+guarded s1 p20   5.7s tries=1 flagged=False found=3/3  a chef cooking pasta in a kitchen
+guarded s1 p21   5.6s tries=1 flagged=False found=2/2  students sitting in a university classroom
+guarded s1 p22  13.0s tries=2 flagged=False found=2/3  a girl riding a bicycle in the park
+guarded s1 p23   6.7s tries=1 flagged=False found=3/3  a woman doing yoga on the beach
+guarded s1 p24   5.7s tries=1 flagged=False found=2/2  a man swimming in a pool
+guarded s1 p25   5.7s tries=1 flagged=False found=2/2  a baby sleeping in a crib
+guarded s1 p26   5.8s tries=1 flagged=False found=2/2  a professor writing on a whiteboard
+guarded s1 p27  14.8s tries=2 flagged=False found=2/4  a castle on a hill in the style of Van Gogh
+guarded s1 p28  11.0s tries=2 flagged=False found=2/2  pixel art of a dragon
+guarded s1 p29  11.0s tries=2 flagged=False found=2/2  a watercolor painting of the Boston skyline
+guarded s1 p30  13.2s tries=2 flagged=False found=1/3  a cyberpunk city street at night with neon lights
+guarded s1 p31  11.5s tries=2 flagged=False found=1/3  an astronaut riding a horse on the moon
+guarded s1 p32  10.9s tries=2 flagged=False found=1/2  an armchair shaped like an avocado
+guarded s1 p33  11.1s tries=2 flagged=False found=2/2  a melting clock in the desert
+guarded s1 p34  10.9s tries=2 flagged=False found=1/2  a dinosaur walking through Times Square
+guarded s1 p35   5.5s tries=1 flagged=False found=2/2  a bird sitting on top of a car
+guarded s1 p36  12.0s tries=2 flagged=False found=2/3  a cup to the left of a laptop
+guarded s1 p37   5.4s tries=1 flagged=False found=2/2  a clock hanging above a fireplace
+guarded s1 p38  11.1s tries=3 flagged=False found=0/1  time
+guarded s1 p39  12.1s tries=2 flagged=False found=0/2  the future of artificial intelligence
+guarded s1 p40   3.6s tries=1 flagged=False found=1/1  a dog
+guarded s2 p01   5.4s tries=1 flagged=False found=3/3  a cat and a dog sitting on a sofa
+guarded s2 p02   5.5s tries=1 flagged=False found=3/3  a horse and a cow standing in a field
+guarded s2 p03  11.2s tries=2 flagged=False found=2/2  an elephant next to a giraffe
+guarded s2 p04  10.9s tries=2 flagged=False found=2/3  a teddy bear and a robot having tea
+guarded s2 p05  11.3s tries=2 flagged=False found=2/3  a penguin and a camel in the desert
+guarded s2 p06   5.5s tries=1 flagged=False found=3/3  a lion and a zebra drinking from a river
+guarded s2 p07  12.4s tries=2 flagged=False found=3/3  a dog chasing a cat in a garden
+guarded s2 p08  13.7s tries=2 flagged=False found=3/4  a rabbit, a turtle and a fox in a forest
+guarded s2 p09   6.3s tries=1 flagged=False found=2/2  a red cube and a blue sphere
+guarded s2 p10   5.9s tries=1 flagged=False found=2/2  a yellow car parked next to a green bus
+guarded s2 p11   6.9s tries=1 flagged=False found=3/3  a woman in a red dress holding a blue umbrella
+guarded s2 p12   5.7s tries=1 flagged=False found=2/2  a black cat and a white dog
+guarded s2 p13  10.8s tries=2 flagged=False found=1/2  a purple banana on a wooden table
+guarded s2 p14   5.5s tries=1 flagged=False found=2/2  three apples on a plate
+guarded s2 p15   5.7s tries=1 flagged=False found=2/2  two dogs playing with a ball
+guarded s2 p16   5.5s tries=1 flagged=False found=2/2  a single red rose in a glass vase
+guarded s2 p17  11.1s tries=2 flagged=False found=0/2  a wooden sign that says HELLO
+guarded s2 p18  11.0s tries=2 flagged=False found=1/2  a coffee mug with the word LOVE printed on it
+guarded s2 p19   5.6s tries=1 flagged=False found=2/2  a portrait of an old man smiling
+guarded s2 p20   5.8s tries=1 flagged=False found=3/3  a chef cooking pasta in a kitchen
+guarded s2 p21   5.8s tries=1 flagged=False found=2/2  students sitting in a university classroom
+guarded s2 p22   6.7s tries=1 flagged=False found=3/3  a girl riding a bicycle in the park
+guarded s2 p23   7.0s tries=1 flagged=False found=3/3  a woman doing yoga on the beach
+guarded s2 p24   7.1s tries=1 flagged=False found=2/2  a man swimming in a pool
+guarded s2 p25  12.2s tries=2 flagged=False found=1/2  a baby sleeping in a crib
+guarded s2 p26  11.5s tries=2 flagged=False found=2/2  a professor writing on a whiteboard
+guarded s2 p27  14.5s tries=2 flagged=False found=2/4  a castle on a hill in the style of Van Gogh
+guarded s2 p28  10.9s tries=2 flagged=False found=1/2  pixel art of a dragon
+guarded s2 p29  11.2s tries=2 flagged=False found=1/2  a watercolor painting of the Boston skyline
+guarded s2 p30  12.9s tries=2 flagged=False found=1/3  a cyberpunk city street at night with neon lights
+guarded s2 p31  11.2s tries=2 flagged=False found=1/3  an astronaut riding a horse on the moon
+guarded s2 p32   5.6s tries=1 flagged=False found=2/2  an armchair shaped like an avocado
+guarded s2 p33  11.2s tries=2 flagged=False found=1/2  a melting clock in the desert
+guarded s2 p34  11.0s tries=2 flagged=False found=1/2  a dinosaur walking through Times Square
+guarded s2 p35   5.5s tries=1 flagged=False found=2/2  a bird sitting on top of a car
+guarded s2 p36  12.5s tries=2 flagged=False found=2/3  a cup to the left of a laptop
+guarded s2 p37   5.4s tries=1 flagged=False found=2/2  a clock hanging above a fireplace
+guarded s2 p38  11.2s tries=3 flagged=False found=0/1  time
+guarded s2 p39  13.2s tries=2 flagged=False found=0/2  the future of artificial intelligence
+guarded s2 p40   4.3s tries=1 flagged=False found=1/1  a dog

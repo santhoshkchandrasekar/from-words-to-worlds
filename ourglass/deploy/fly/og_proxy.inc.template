@@ -1,0 +1,13 @@
+# shared by the model locations: pass the call to the Modal GPU app with the gate's secret header
+resolver [fdaa::3] 1.1.1.1 valid=60s ipv6=off;
+set $modal ${MODAL_HOST};
+proxy_pass https://$modal;
+proxy_ssl_server_name on;
+proxy_ssl_name $modal;
+proxy_set_header Host $modal;
+proxy_set_header X-Real-IP $http_fly_client_ip;
+proxy_set_header X-OurGlass-Key "${OURGLASS_GATE_KEY}";
+proxy_http_version 1.1;
+proxy_set_header Connection "";
+proxy_buffering off;                # each painting step reaches the page as it is made
+proxy_read_timeout 180s;            # a cold GPU takes up to about a minute before the first step

@@ -1,0 +1,40 @@
+/* OurGlass public: the light at the top right, the waiting line and the border glow (gpu.js).
+   --k2 on the page is a gradient, so it is only ever used as a background here; solid tints carry the rest. */
+.g-live.og-boot i { animation: ogBlink 1.1s ease-in-out infinite; background: #A99BFF !important; box-shadow: 0 0 10px #A99BFF; opacity: 1 !important; }
+.g-live.og-rec i { background: currentColor !important; opacity: .55; box-shadow: none; }
+@keyframes ogBlink { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+
+#ogWait { position: fixed; left: 50%; top: 18px; transform: translate(-50%, -6px); z-index: 60; pointer-events: none; white-space: nowrap;
+  font: 500 11px/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase;
+  color: #A99BFF; opacity: 0; transition: opacity .3s, transform .3s; }
+#ogWait.on { opacity: .95; transform: translate(-50%, 0); }
+
+/* the screen's edge lights up in the button's colours once when the GPU is ready, then stays as a faint rim while live */
+#ogGlow { position: fixed; inset: 0; z-index: 70; pointer-events: none; opacity: 0;
+  background: var(--k2, linear-gradient(100deg, #7CF7E6 0%, #A99BFF 52%, #FF8FDD 100%));
+  -webkit-mask-image: linear-gradient(to right, #000, transparent var(--og-rim, 44px)), linear-gradient(to left, #000, transparent var(--og-rim, 44px)),
+    linear-gradient(to bottom, #000, transparent var(--og-rim, 44px)), linear-gradient(to top, #000, transparent var(--og-rim, 44px));
+  mask-image: linear-gradient(to right, #000, transparent var(--og-rim, 44px)), linear-gradient(to left, #000, transparent var(--og-rim, 44px)),
+    linear-gradient(to bottom, #000, transparent var(--og-rim, 44px)), linear-gradient(to top, #000, transparent var(--og-rim, 44px));
+  transition: opacity .6s ease-out; }
+#ogGlow.rise { opacity: .9; }
+#ogGlow.settle { opacity: .5; transition: opacity 1.4s ease-in-out; animation: ogBreathe 5.2s ease-in-out infinite; }
+@keyframes ogBreathe { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.25) saturate(1.15); } }
+body.g-light #ogGlow { background: linear-gradient(100deg, #0FB8A4 0%, #6B57F0 52%, #E63FA8 100%); }
+body.g-light #ogGlow.rise { opacity: .9; }
+body.g-light #ogGlow.settle { opacity: .5; }
+@media (max-width: 600px) { #ogGlow { --og-rim: 22px; } }
+@media (prefers-reduced-motion: reduce) {
+  .g-live.og-boot i { animation: none; }
+  #ogGlow, #ogGlow.settle { transition: none; animation: none; }
+}
+
+/* a recorded run was asked for something only the GPU can do: one plain line, top centre, gone after a few seconds */
+#ogNote { position: fixed; left: 50%; top: 22px; transform: translate(-50%, -10px); z-index: 2147483000; pointer-events: none; max-width: min(92vw, 820px);
+  padding: 13px 20px; border-radius: 18px; text-align: center; font: 600 15px/1.4 "Instrument Sans", "Inter", system-ui, sans-serif; letter-spacing: 0;
+  color: #f5f9f6; background: rgb(22 26 30 / .92); box-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 14px 40px rgb(0 0 0 / .45), 0 0 26px rgb(169 155 255 / .22);
+  opacity: 0; transition: opacity .28s, transform .28s; }
+#ogNote.on { opacity: 1; transform: translate(-50%, 0); }
+body.light #ogNote, body.g-light #ogNote { color: #100e0b; background: rgb(255 255 255 / .95); box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 14px 40px rgb(60 50 40 / .2); }
+@media (prefers-reduced-motion: reduce) { #ogNote { transition: none; } }
+#gAbout { transition: translate .25s ease; }

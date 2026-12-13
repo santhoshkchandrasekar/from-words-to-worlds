@@ -1,0 +1,30 @@
+# OurGlass page on Fly.io. The GPU is not here: it stays on Modal. This is one small web server that
+# switches itself off when nobody is visiting and starts again on the next visit.
+app = "ourglass"            # the address becomes https://ourglass.fly.dev (change both if the name is taken)
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 200
+    hard_limit = 250
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "3s"
+    grace_period = "5s"
+    method = "GET"
+    path = "/up"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

@@ -1,0 +1,72 @@
+# OurGlass on Fly.io: the page and recorded runs from the image, model calls passed to the Modal GPU app.
+# Fly ends TLS in front of this server, so it listens on plain 8080. The nginx image fills ${MODAL_HOST} and
+# ${OURGLASS_GATE_KEY} from the machine's environment when it starts (Fly secrets), so neither is in git.
+
+limit_req_zone $http_fly_client_ip zone=og_pour:10m rate=6r/m;     # GPU calls: one every 10 s, burst 4
+limit_req_zone $http_fly_client_ip zone=og_any:10m  rate=120r/m;
+limit_req_zone $http_fly_client_ip zone=og_score:10m rate=120r/m;  # scoring: a six view sends 7 calls in 5 s
+
+server {
+    listen 8080;
+    listen [::]:8080;
+    server_name _;
+
+    root /srv/ourglass;                     # index.html, lore.html, recorded/, og-rec/, recollect/recorded/, phone/
+    gzip on;
+    gzip_types application/javascript text/css application/json application/x-ndjson image/svg+xml;
+    gzip_min_length 1024;
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy strict-origin-when-cross-origin always;
+
+    if ($http_x_forwarded_proto = "http") { return 301 https://$host$request_uri; }
+
+    location = / {
+        # phones and in-app browsers get the phone edition; ?glass=1 forces the full page
+        set $phone 0;
+        if ($http_user_agent ~* "(iPhone|Android.+Mobile|LinkedInApp|FBAN|Instagram)") { set $phone 1; }
+        if ($arg_glass = 1) { set $phone 0; }
+        if ($phone = 1) { rewrite ^ /phone/index.html last; }
+        try_files /index.html =404;
+    }
+    location = /lore     { try_files /lore.html =404; }
+    location /recorded/  { expires 7d; add_header Cache-Control public; }
+    location /phone/fonts/ { expires 30d; add_header Cache-Control public; }
+    location /og-rec/    { expires 1d; add_header Cache-Control public; }
+    location /recollect/recorded/ { expires 1d; add_header Cache-Control public; }
+    location = /health   { return 404; }    # the public page answers /health itself (gpu.js); never wake the GPU for it
+    location = /up       { access_log off; return 200 "ok\n"; }
+    location = /favicon.ico { access_log off; try_files /phone/brand/favicon.ico =204; }
+
+    # our own speed limits answer in the page's language (JSON), not nginx's HTML page
+    error_page 429 = @slow;
+    location @slow {
+        default_type application/json;
+        add_header Cache-Control no-store always;
+        return 429 '{"error":"One moment. The glass takes one call every few seconds.","slow":true}';
+    }
+
+    # waking the GPU and scoring pictures are not pours: their own limits, and /score carries pictures
+    location = /warm {
+        limit_req zone=og_any burst=30 nodelay;
+        limit_req_status 429;
+        include /etc/nginx/conf.d/og_proxy.inc;
+    }
+    location = /score {
+        limit_req zone=og_score burst=30 nodelay;
+        limit_req_status 429;
+        client_max_body_size 2m;
+        include /etc/nginx/conf.d/og_proxy.inc;
+    }
+
+    location ~ ^/(paint|futures|wordless|fate|recollect|edit)$ {
+        limit_req zone=og_pour burst=6 nodelay;
+        limit_req_status 429;
+        client_max_body_size 8k;
+        include /etc/nginx/conf.d/og_proxy.inc;
+    }
+
+    location / {
+        limit_req zone=og_any burst=60 nodelay;
+        try_files $uri =404;
+    }
+}

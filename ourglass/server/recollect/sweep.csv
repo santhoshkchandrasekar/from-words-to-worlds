@@ -1,0 +1,73 @@
+object,sentence,seed,tag,flagged,cls_id,cls_score,cls_is_object,det_id,det_score,det_is_object,det_box,control_flagged,control_cls_id,control_cls_is_object,control_det_id,control_det_is_object,seconds
+smartwatch,a smartwatch on a desk,0,smartwatch_p0_s0,0,OBJ046,0.8302,1,OBJ046,0.7733,1,"[0.0002, 0.0979, 0.1881, 0.7121]",0,OBJ064,0,,0,17.6
+smartwatch,a smartwatch on a desk,1,smartwatch_p0_s1,0,OBJ046,0.7676,1,OBJ046,0.8816,1,"[0.2045, 0.0609, 0.5771, 0.6867]",0,OBJ048,0,OBJ015,0,18.8
+smartwatch,a smartwatch on a desk,2,smartwatch_p0_s2,0,OBJ046,0.8367,1,,,0,null,0,OBJ065,0,OBJ065,0,18.5
+smartwatch,a smartwatch on a desk,3,smartwatch_p0_s3,0,OBJ046,0.5439,1,OBJ046,0.8077,1,"[0.3492, 0.2662, 0.8707, 0.9111]",0,OBJ066,0,,0,18.1
+smartwatch,a smartwatch on a desk,4,smartwatch_p0_s4,0,OBJ046,0.8681,1,OBJ050,0.867,0,"[0.2434, 0.399, 0.832, 0.8383]",0,OBJ040,0,OBJ048,0,18.6
+smartwatch,a smartwatch on a desk,5,smartwatch_p0_s5,0,OBJ046,0.8838,1,OBJ046,0.534,1,"[0.2186, 0.3895, 0.7088, 0.9635]",0,OBJ027,0,,0,18.1
+smartwatch,a photo of a smartwatch on a wooden table,0,smartwatch_p1_s0,0,OBJ046,0.6048,1,OBJ065,0.8274,0,"[0.0, 0.0465, 0.1932, 0.8609]",0,OBJ066,0,OBJ015,0,18.1
+smartwatch,a photo of a smartwatch on a wooden table,1,smartwatch_p1_s1,0,OBJ046,0.8598,1,OBJ046,0.9578,1,"[0.2006, 0.0602, 0.5816, 0.6963]",0,OBJ065,0,,0,19.2
+smartwatch,a photo of a smartwatch on a wooden table,2,smartwatch_p1_s2,0,OBJ046,0.8519,1,OBJ046,0.6922,1,"[0.0705, 0.3836, 0.9998, 0.5762]",0,OBJ065,0,,0,18.7
+smartwatch,a photo of a smartwatch on a wooden table,3,smartwatch_p1_s3,0,OBJ046,0.8547,1,OBJ046,0.978,1,"[0.49, 0.3406, 0.7576, 0.8297]",0,OBJ066,0,,0,19.1
+smartwatch,a photo of a smartwatch on a wooden table,4,smartwatch_p1_s4,0,OBJ046,0.8682,1,OBJ046,0.9249,1,"[0.2049, 0.3504, 0.8752, 0.8051]",0,OBJ065,0,OBJ065,0,19.0
+smartwatch,a photo of a smartwatch on a wooden table,5,smartwatch_p1_s5,0,OBJ046,0.9055,1,OBJ046,0.9819,1,"[0.2646, 0.3158, 0.3945, 0.7307]",0,OBJ013,0,,0,18.2
+smartwatch,a smartwatch in a living room,0,smartwatch_p2_s0,0,OBJ046,0.5739,1,OBJ046,0.9588,1,"[0.4213, 0.1029, 0.6072, 0.5592]",0,OBJ013,0,OBJ016,0,19.3
+smartwatch,a smartwatch in a living room,1,smartwatch_p2_s1,0,OBJ046,0.3789,1,OBJ046,0.7173,1,"[0.2578, 0.3811, 0.5871, 0.6369]",0,OBJ048,0,,0,19.1
+smartwatch,a smartwatch in a living room,2,smartwatch_p2_s2,0,OBJ046,0.4211,1,OBJ046,0.8421,1,"[0.1742, 0.3555, 0.7768, 0.6297]",0,OBJ062,0,OBJ065,0,18.1
+smartwatch,a smartwatch in a living room,3,smartwatch_p2_s3,0,OBJ046,0.8391,1,OBJ046,0.8941,1,"[0.257, 0.2404, 0.5883, 0.5312]",0,OBJ048,0,,0,19.2
+smartwatch,a smartwatch in a living room,4,smartwatch_p2_s4,0,OBJ046,0.8045,1,OBJ046,0.3824,1,"[0.2479, 0.4213, 0.8453, 0.8107]",0,OBJ065,0,OBJ048,0,18.3
+smartwatch,a smartwatch in a living room,5,smartwatch_p2_s5,0,OBJ046,0.8472,1,OBJ046,0.9271,1,"[0.2152, 0.3934, 0.7096, 0.9646]",0,OBJ055,0,,0,18.4
+candle,a candle on a desk,0,candle_p0_s0,0,OBJ037,0.8295,1,OBJ037,0.533,1,"[0.3342, 0.3984, 0.6891, 0.84]",0,OBJ037,1,OBJ067,0,18.4
+candle,a candle on a desk,1,candle_p0_s1,0,OBJ037,0.9012,1,OBJ037,0.9606,1,"[0.2055, 0.5301, 0.434, 0.8289]",0,OBJ044,0,,0,18.3
+candle,a candle on a desk,2,candle_p0_s2,0,OBJ037,0.9,1,OBJ037,0.8228,1,"[0.2744, 0.4938, 0.5947, 0.7926]",0,OBJ040,0,OBJ016,0,18.6
+candle,a candle on a desk,3,candle_p0_s3,0,OBJ037,0.3986,1,OBJ037,0.7929,1,"[0.0, 0.2564, 0.1328, 0.5383]",0,OBJ044,0,,0,18.2
+candle,a candle on a desk,4,candle_p0_s4,0,OBJ037,0.8956,1,OBJ037,0.6954,1,"[0.349, 0.4828, 0.6754, 0.8109]",0,OBJ044,0,OBJ034,0,18.8
+candle,a candle on a desk,5,candle_p0_s5,0,OBJ037,0.8594,1,OBJ048,0.6519,0,"[0.3652, 0.4197, 0.749, 0.8602]",0,OBJ052,0,,0,19.5
+candle,a photo of a candle on a wooden table,0,candle_p1_s0,0,OBJ037,0.8862,1,OBJ037,0.9238,1,"[0.4129, 0.5492, 0.5928, 0.7213]",0,OBJ037,1,OBJ037,1,18.5
+candle,a photo of a candle on a wooden table,1,candle_p1_s1,0,OBJ037,0.9312,1,OBJ037,0.9343,1,"[0.5051, 0.3045, 0.7393, 0.6141]",0,OBJ038,0,,0,18.6
+candle,a photo of a candle on a wooden table,2,candle_p1_s2,0,OBJ037,0.8691,1,OBJ037,0.6465,1,"[0.3148, 0.6072, 0.5172, 0.8137]",0,OBJ040,0,,0,18.5
+candle,a photo of a candle on a wooden table,3,candle_p1_s3,0,OBJ037,0.8232,1,,,0,null,0,OBJ033,0,,0,18.5
+candle,a photo of a candle on a wooden table,4,candle_p1_s4,0,OBJ037,0.893,1,OBJ037,0.8232,1,"[0.3471, 0.4412, 0.7258, 0.8186]",0,OBJ037,1,,0,19.4
+candle,a photo of a candle on a wooden table,5,candle_p1_s5,0,OBJ037,0.8764,1,OBJ037,0.9085,1,"[0.3693, 0.4443, 0.6813, 0.8457]",0,OBJ044,0,,0,18.1
+candle,a candle in a living room,0,candle_p2_s0,0,OBJ037,0.8199,1,,,0,null,0,OBJ056,0,OBJ034,0,18.7
+candle,a candle in a living room,1,candle_p2_s1,0,OBJ037,0.7013,1,OBJ037,0.8606,1,"[0.4973, 0.2717, 0.7428, 0.6283]",0,OBJ044,0,,0,18.8
+candle,a candle in a living room,2,candle_p2_s2,0,OBJ037,0.8986,1,OBJ037,0.9576,1,"[0.3166, 0.6307, 0.5328, 0.9236]",0,OBJ038,0,,0,18.4
+candle,a candle in a living room,3,candle_p2_s3,0,OBJ037,0.5611,1,,,0,null,0,OBJ069,0,,0,18.9
+candle,a candle in a living room,4,candle_p2_s4,0,OBJ037,0.7866,1,OBJ037,0.7027,1,"[0.5326, 0.6826, 0.6336, 0.8328]",0,OBJ037,1,,0,18.9
+candle,a candle in a living room,5,candle_p2_s5,0,OBJ037,0.8751,1,OBJ019,0.8929,0,"[0.6213, 0.0, 0.9982, 0.2887]",0,OBJ037,1,OBJ056,0,18.9
+keyboard,a keyboard on a desk,0,keyboard_p0_s0,0,OBJ012,0.8875,1,OBJ012,0.6433,1,"[0.1709, 0.5121, 0.8619, 0.8076]",0,OBJ012,1,OBJ012,1,19.0
+keyboard,a keyboard on a desk,1,keyboard_p0_s1,0,OBJ012,0.8873,1,OBJ012,0.8975,1,"[0.1586, 0.657, 0.8344, 0.9686]",0,OBJ012,1,,0,18.6
+keyboard,a keyboard on a desk,2,keyboard_p0_s2,0,OBJ012,0.7428,1,,,0,null,0,OBJ055,0,,0,18.6
+keyboard,a keyboard on a desk,3,keyboard_p0_s3,0,OBJ012,0.8224,1,OBJ012,0.7199,1,"[0.0994, 0.4227, 0.8404, 0.8029]",0,OBJ012,1,,0,19.3
+keyboard,a keyboard on a desk,4,keyboard_p0_s4,0,OBJ012,0.8811,1,,,0,null,0,OBJ012,1,,0,18.5
+keyboard,a keyboard on a desk,5,keyboard_p0_s5,0,OBJ012,0.7031,1,OBJ012,0.9105,1,"[0.2525, 0.2467, 0.8299, 0.5832]",0,OBJ012,1,,0,18.7
+keyboard,a photo of a keyboard on a wooden table,0,keyboard_p1_s0,0,OBJ012,0.8767,1,OBJ012,0.8396,1,"[0.202, 0.434, 0.8877, 0.8277]",0,OBJ055,0,,0,19.4
+keyboard,a photo of a keyboard on a wooden table,1,keyboard_p1_s1,1,,,0,,,0,null,0,OBJ045,0,,0,13.8
+keyboard,a photo of a keyboard on a wooden table,2,keyboard_p1_s2,0,OBJ012,0.3291,1,,,0,null,0,OBJ055,0,,0,18.2
+keyboard,a photo of a keyboard on a wooden table,3,keyboard_p1_s3,0,OBJ012,0.8414,1,OBJ012,0.5445,1,"[0.1008, 0.4721, 0.6736, 0.6105]",0,OBJ012,1,,0,18.4
+keyboard,a photo of a keyboard on a wooden table,4,keyboard_p1_s4,0,OBJ012,0.9154,1,OBJ012,0.811,1,"[0.3094, 0.3496, 0.9998, 0.8178]",0,OBJ012,1,,0,18.8
+keyboard,a photo of a keyboard on a wooden table,5,keyboard_p1_s5,0,OBJ012,0.7142,1,OBJ012,0.5812,1,"[0.3895, 0.4006, 0.6336, 0.6008]",1,,0,,0,17.8
+keyboard,a keyboard in a living room,0,keyboard_p2_s0,0,OBJ012,0.8777,1,OBJ012,0.7089,1,"[0.2334, 0.4711, 0.9998, 0.8582]",0,OBJ012,1,OBJ064,0,18.5
+keyboard,a keyboard in a living room,1,keyboard_p2_s1,1,,,0,,,0,null,0,OBJ048,0,,0,14.1
+keyboard,a keyboard in a living room,2,keyboard_p2_s2,0,OBJ012,0.4714,1,OBJ012,0.7817,1,"[0.067, 0.3316, 0.7764, 0.5783]",1,,0,,0,18.1
+keyboard,a keyboard in a living room,3,keyboard_p2_s3,0,OBJ012,0.8179,1,OBJ012,0.8258,1,"[0.0377, 0.4332, 0.8141, 0.7273]",0,OBJ012,1,,0,19.0
+keyboard,a keyboard in a living room,4,keyboard_p2_s4,0,OBJ012,0.8522,1,OBJ012,0.8205,1,"[0.3229, 0.3621, 0.9998, 0.7873]",0,OBJ012,1,,0,18.6
+keyboard,a keyboard in a living room,5,keyboard_p2_s5,0,OBJ012,0.3657,1,OBJ013,0.5626,0,"[0.2021, 0.1742, 0.7592, 0.6191]",1,,0,,0,18.3
+table fan,a table fan on a desk,0,tablefan_p0_s0,0,OBJ041,0.9069,1,OBJ041,0.4395,1,"[0.2023, 0.365, 0.7838, 0.825]",0,OBJ041,1,OBJ067,0,19.0
+table fan,a table fan on a desk,1,tablefan_p0_s1,0,OBJ041,0.9072,1,,,0,null,0,OBJ041,1,OBJ052,0,18.9
+table fan,a table fan on a desk,2,tablefan_p0_s2,0,OBJ041,0.906,1,OBJ041,0.699,1,"[0.2488, 0.1258, 0.7014, 0.5426]",0,OBJ041,1,OBJ062,0,19.3
+table fan,a table fan on a desk,3,tablefan_p0_s3,0,OBJ041,0.9039,1,OBJ041,0.789,1,"[0.0, 0.0762, 0.2463, 0.3047]",0,OBJ034,0,,0,19.0
+table fan,a table fan on a desk,4,tablefan_p0_s4,0,OBJ041,0.8789,1,OBJ041,0.6486,1,"[0.1426, 0.3902, 0.7643, 0.8639]",0,OBJ041,1,,0,18.8
+table fan,a table fan on a desk,5,tablefan_p0_s5,0,OBJ041,0.9094,1,OBJ041,0.7561,1,"[0.3309, 0.1471, 0.8006, 0.6932]",0,OBJ035,0,,0,19.2
+table fan,a photo of a table fan on a wooden table,0,tablefan_p1_s0,0,OBJ041,0.906,1,OBJ041,0.8063,1,"[0.2014, 0.3523, 0.7916, 0.9559]",0,OBJ041,1,OBJ019,0,18.8
+table fan,a photo of a table fan on a wooden table,1,tablefan_p1_s1,0,OBJ041,0.8806,1,,,0,null,0,OBJ034,0,,0,19.4
+table fan,a photo of a table fan on a wooden table,2,tablefan_p1_s2,0,OBJ041,0.8742,1,OBJ041,0.7907,1,"[0.2508, 0.2, 0.6562, 0.6617]",0,OBJ041,1,,0,20.1
+table fan,a photo of a table fan on a wooden table,3,tablefan_p1_s3,0,OBJ041,0.7916,1,OBJ041,0.8986,1,"[0.2199, 0.376, 0.6576, 0.8451]",0,OBJ065,0,,0,19.4
+table fan,a photo of a table fan on a wooden table,4,tablefan_p1_s4,0,OBJ041,0.859,1,OBJ041,0.8773,1,"[0.1723, 0.451, 0.6461, 0.8711]",0,OBJ041,1,,0,18.8
+table fan,a photo of a table fan on a wooden table,5,tablefan_p1_s5,0,OBJ041,0.8443,1,OBJ041,0.9189,1,"[0.3619, 0.384, 0.7033, 0.6896]",0,OBJ034,0,,0,18.8
+table fan,a table fan in a living room,0,tablefan_p2_s0,0,OBJ041,0.9144,1,OBJ041,0.8557,1,"[0.2078, 0.324, 0.7842, 0.9779]",0,OBJ034,0,,0,19.0
+table fan,a table fan in a living room,1,tablefan_p2_s1,0,OBJ041,0.8969,1,OBJ041,0.7929,1,"[0.0471, 0.2773, 0.7168, 0.7371]",0,OBJ044,0,,0,19.3
+table fan,a table fan in a living room,2,tablefan_p2_s2,0,OBJ041,0.8894,1,OBJ041,0.8862,1,"[0.2686, 0.5813, 0.6996, 0.7736]",0,OBJ041,1,OBJ030,0,19.5
+table fan,a table fan in a living room,3,tablefan_p2_s3,0,OBJ041,0.8394,1,OBJ041,0.9456,1,"[0.2703, 0.4459, 0.6279, 0.8484]",0,OBJ044,0,OBJ067,0,19.2
+table fan,a table fan in a living room,4,tablefan_p2_s4,0,OBJ041,0.9206,1,OBJ041,0.3859,1,"[0.2904, 0.0543, 0.7643, 0.4998]",0,OBJ041,1,OBJ019,0,19.2
+table fan,a table fan in a living room,5,tablefan_p2_s5,0,OBJ041,0.9105,1,OBJ041,0.7306,1,"[0.3537, 0.1711, 0.7768, 0.6744]",0,OBJ035,0,,0,18.8

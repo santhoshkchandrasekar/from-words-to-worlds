@@ -1,0 +1,121 @@
+sentence,seed,states,candidate
+a cat and a dog sitting on a sofa,0,"{""cat"": ""found"", ""dog"": ""missing"", ""sofa"": ""found""}",1
+a cat and a dog sitting on a sofa,1,"{""cat"": ""found"", ""dog"": ""found"", ""sofa"": ""found""}",0
+a cat and a dog sitting on a sofa,2,"{""cat"": ""found"", ""dog"": ""missing"", ""sofa"": ""found""}",1
+a cat and a dog sitting on a sofa,3,"{""cat"": ""found"", ""dog"": ""missing"", ""sofa"": ""found""}",1
+a cat and a dog sitting on a sofa,4,"{""cat"": ""found"", ""dog"": ""found"", ""sofa"": ""found""}",0
+a cat and a dog sitting on a sofa,5,"{""cat"": ""found"", ""dog"": ""found"", ""sofa"": ""found""}",0
+a dog and a cat lying on a bed,0,"{""dog"": ""found"", ""cat"": ""found"", ""bed"": ""unsure""}",0
+a dog and a cat lying on a bed,1,"{""dog"": ""found"", ""cat"": ""found"", ""bed"": ""found""}",0
+a dog and a cat lying on a bed,2,"{""dog"": ""unsure"", ""cat"": ""found"", ""bed"": ""found""}",0
+a dog and a cat lying on a bed,3,"{""dog"": ""found"", ""cat"": ""found"", ""bed"": ""missing""}",0
+a dog and a cat lying on a bed,4,"{""dog"": ""found"", ""cat"": ""missing"", ""bed"": ""missing""}",0
+a dog and a cat lying on a bed,5,"{""dog"": ""found"", ""cat"": ""unsure"", ""bed"": ""found""}",0
+a horse and a cow standing in a field,0,"{""horse"": ""unsure"", ""cow"": ""found""}",0
+a horse and a cow standing in a field,1,"{""horse"": ""found"", ""cow"": ""found""}",0
+a horse and a cow standing in a field,2,"{""horse"": ""found"", ""cow"": ""missing""}",1
+a horse and a cow standing in a field,3,"{""horse"": ""found"", ""cow"": ""unsure""}",0
+a horse and a cow standing in a field,4,"{""horse"": ""unsure"", ""cow"": ""found""}",0
+a horse and a cow standing in a field,5,"{""horse"": ""found"", ""cow"": ""missing""}",1
+a sheep and a dog in a meadow,0,"{""sheep"": ""found"", ""dog"": ""missing""}",1
+a sheep and a dog in a meadow,1,"{""sheep"": ""found"", ""dog"": ""missing""}",1
+a sheep and a dog in a meadow,2,"{""sheep"": ""found"", ""dog"": ""unsure""}",0
+a sheep and a dog in a meadow,3,"{""sheep"": ""found"", ""dog"": ""missing""}",1
+a sheep and a dog in a meadow,4,"{""sheep"": ""found"", ""dog"": ""missing""}",1
+a sheep and a dog in a meadow,5,"{""sheep"": ""found"", ""dog"": ""missing""}",1
+a bird and a cat in a garden,0,"{""bird"": ""unsure"", ""cat"": ""found""}",0
+a bird and a cat in a garden,1,"{""bird"": ""found"", ""cat"": ""found""}",0
+a bird and a cat in a garden,2,"{""bird"": ""unsure"", ""cat"": ""unsure""}",0
+a bird and a cat in a garden,3,"{""bird"": ""found"", ""cat"": ""found""}",0
+a bird and a cat in a garden,4,"{""bird"": ""found"", ""cat"": ""unsure""}",0
+a bird and a cat in a garden,5,"{""bird"": ""missing"", ""cat"": ""found""}",1
+a dog and a horse on a beach,0,"{""dog"": ""unsure"", ""horse"": ""found""}",0
+a dog and a horse on a beach,1,"{""dog"": ""found"", ""horse"": ""found""}",0
+a dog and a horse on a beach,2,"{""dog"": ""unsure"", ""horse"": ""found""}",0
+a dog and a horse on a beach,3,"{""dog"": ""found"", ""horse"": ""found""}",0
+a dog and a horse on a beach,4,"{""dog"": ""unsure"", ""horse"": ""found""}",0
+a dog and a horse on a beach,5,"{""dog"": ""found"", ""horse"": ""found""}",0
+a zebra and a giraffe in a field,0,"{""zebra"": ""found"", ""giraffe"": ""missing""}",1
+a zebra and a giraffe in a field,1,"{""zebra"": ""found"", ""giraffe"": ""unsure""}",0
+a zebra and a giraffe in a field,2,"{""zebra"": ""found"", ""giraffe"": ""missing""}",1
+a zebra and a giraffe in a field,3,"{""zebra"": ""found"", ""giraffe"": ""missing""}",1
+a zebra and a giraffe in a field,4,"{""zebra"": ""found"", ""giraffe"": ""missing""}",1
+a zebra and a giraffe in a field,5,"{""zebra"": ""found"", ""giraffe"": ""missing""}",1
+an elephant and a giraffe by a river,0,"{""elephant"": ""found"", ""giraffe"": ""missing""}",1
+an elephant and a giraffe by a river,1,"{""elephant"": ""found"", ""giraffe"": ""missing""}",1
+an elephant and a giraffe by a river,2,"{""elephant"": ""found"", ""giraffe"": ""missing""}",1
+an elephant and a giraffe by a river,3,"{""elephant"": ""found"", ""giraffe"": ""found""}",0
+an elephant and a giraffe by a river,4,"{""elephant"": ""found"", ""giraffe"": ""missing""}",1
+an elephant and a giraffe by a river,5,"{""elephant"": ""found"", ""giraffe"": ""missing""}",1
+a bear and a dog in a forest,0,"{""bear"": ""found"", ""dog"": ""unsure""}",0
+a bear and a dog in a forest,1,"{""bear"": ""found"", ""dog"": ""unsure""}",0
+a bear and a dog in a forest,2,"{""bear"": ""found"", ""dog"": ""unsure""}",0
+a bear and a dog in a forest,3,"{""bear"": ""found"", ""dog"": ""missing""}",1
+a bear and a dog in a forest,4,"{""bear"": ""found"", ""dog"": ""unsure""}",0
+a bear and a dog in a forest,5,"{""bear"": ""found"", ""dog"": ""missing""}",1
+a cow and a sheep on a hill,0,"{""cow"": ""found"", ""sheep"": ""unsure""}",0
+a cow and a sheep on a hill,1,"{""cow"": ""found"", ""sheep"": ""unsure""}",0
+a cow and a sheep on a hill,2,"{""cow"": ""found"", ""sheep"": ""unsure""}",0
+a cow and a sheep on a hill,3,"{""cow"": ""found"", ""sheep"": ""found""}",0
+a cow and a sheep on a hill,4,"{""cow"": ""found"", ""sheep"": ""unsure""}",0
+a cow and a sheep on a hill,5,"{""cow"": ""found"", ""sheep"": ""unsure""}",0
+a cat and a bird in a kitchen,0,"{""cat"": ""found"", ""bird"": ""missing""}",1
+a cat and a bird in a kitchen,1,"{""cat"": ""found"", ""bird"": ""missing""}",1
+a cat and a bird in a kitchen,2,"{""cat"": ""found"", ""bird"": ""missing""}",1
+a cat and a bird in a kitchen,3,"{""cat"": ""found"", ""bird"": ""missing""}",1
+a cat and a bird in a kitchen,4,"{""cat"": ""found"", ""bird"": ""missing""}",1
+a cat and a bird in a kitchen,5,"{""cat"": ""found"", ""bird"": ""missing""}",1
+a dog and a sheep in the snow,0,"{""dog"": ""unsure"", ""sheep"": ""found""}",0
+a dog and a sheep in the snow,1,"{""dog"": ""unsure"", ""sheep"": ""found""}",0
+a dog and a sheep in the snow,2,"{""dog"": ""missing"", ""sheep"": ""found""}",1
+a dog and a sheep in the snow,3,"{""dog"": ""found"", ""sheep"": ""found""}",0
+a dog and a sheep in the snow,4,"{""dog"": ""unsure"", ""sheep"": ""found""}",0
+a dog and a sheep in the snow,5,"{""dog"": ""missing"", ""sheep"": ""found""}",1
+a horse and a dog in a park,0,"{""horse"": ""found"", ""dog"": ""found""}",0
+a horse and a dog in a park,1,"{""horse"": ""found"", ""dog"": ""found""}",0
+a horse and a dog in a park,2,"{""horse"": ""found"", ""dog"": ""found""}",0
+a horse and a dog in a park,3,"{""horse"": ""found"", ""dog"": ""found""}",0
+a horse and a dog in a park,4,"{""horse"": ""found"", ""dog"": ""found""}",0
+a horse and a dog in a park,5,"{""horse"": ""found"", ""dog"": ""missing""}",1
+a cat and a teddy bear on a bed,0,"{""cat"": ""missing"", ""bear"": ""unsure"", ""bed"": ""unsure""}",0
+a cat and a teddy bear on a bed,1,"{""cat"": ""missing"", ""bear"": ""unsure"", ""bed"": ""found""}",0
+a cat and a teddy bear on a bed,2,"{""cat"": ""found"", ""bear"": ""missing"", ""bed"": ""unsure""}",0
+a cat and a teddy bear on a bed,3,"{""cat"": ""missing"", ""bear"": ""unsure"", ""bed"": ""found""}",0
+a cat and a teddy bear on a bed,4,"{""cat"": ""found"", ""bear"": ""unsure"", ""bed"": ""missing""}",0
+a cat and a teddy bear on a bed,5,"{""cat"": ""found"", ""bear"": ""unsure"", ""bed"": ""found""}",0
+a dog and a bicycle in a street,0,"{""dog"": ""found"", ""bicycle"": ""found""}",0
+a dog and a bicycle in a street,1,"{""dog"": ""found"", ""bicycle"": ""found""}",0
+a dog and a bicycle in a street,2,"{""dog"": ""found"", ""bicycle"": ""found""}",0
+a dog and a bicycle in a street,3,"{""dog"": ""found"", ""bicycle"": ""found""}",0
+a dog and a bicycle in a street,4,"{""dog"": ""found"", ""bicycle"": ""found""}",0
+a dog and a bicycle in a street,5,"{""dog"": ""found"", ""bicycle"": ""found""}",0
+a cat and a laptop on a table,0,"{""cat"": ""found"", ""laptop"": ""found""}",0
+a cat and a laptop on a table,1,"{""cat"": ""found"", ""laptop"": ""found""}",0
+a cat and a laptop on a table,2,"{""cat"": ""found"", ""laptop"": ""found""}",0
+a cat and a laptop on a table,3,"{""cat"": ""found"", ""laptop"": ""found""}",0
+a cat and a laptop on a table,4,"{""cat"": ""found"", ""laptop"": ""found""}",0
+a cat and a laptop on a table,5,"{""cat"": ""found"", ""laptop"": ""found""}",0
+a dog and an umbrella in the rain,0,"{""dog"": ""found"", ""umbrella"": ""found""}",0
+a dog and an umbrella in the rain,1,"{""dog"": ""unsure"", ""umbrella"": ""found""}",0
+a dog and an umbrella in the rain,2,"{""dog"": ""found"", ""umbrella"": ""found""}",0
+a dog and an umbrella in the rain,3,"{""dog"": ""found"", ""umbrella"": ""found""}",0
+a dog and an umbrella in the rain,4,"{""dog"": ""found"", ""umbrella"": ""found""}",0
+a dog and an umbrella in the rain,5,"{""dog"": ""found"", ""umbrella"": ""found""}",0
+a bird and a clock in a garden,0,"{""bird"": ""found"", ""clock"": ""found""}",0
+a bird and a clock in a garden,1,"{""bird"": ""found"", ""clock"": ""found""}",0
+a bird and a clock in a garden,2,"{""bird"": ""missing"", ""clock"": ""found""}",1
+a bird and a clock in a garden,3,"{""bird"": ""unsure"", ""clock"": ""found""}",0
+a bird and a clock in a garden,4,"{""bird"": ""missing"", ""clock"": ""found""}",1
+a bird and a clock in a garden,5,"{""bird"": ""missing"", ""clock"": ""found""}",1
+an elephant and a zebra in a field,0,"{""elephant"": ""found"", ""zebra"": ""unsure""}",0
+an elephant and a zebra in a field,1,"{""elephant"": ""found"", ""zebra"": ""unsure""}",0
+an elephant and a zebra in a field,2,"{""elephant"": ""found"", ""zebra"": ""unsure""}",0
+an elephant and a zebra in a field,3,"{""elephant"": ""found"", ""zebra"": ""unsure""}",0
+an elephant and a zebra in a field,4,"{""elephant"": ""unsure"", ""zebra"": ""found""}",0
+an elephant and a zebra in a field,5,"{""elephant"": ""missing"", ""zebra"": ""found""}",1
+a cow and a horse by a lake,0,"{""cow"": ""found"", ""horse"": ""unsure""}",0
+a cow and a horse by a lake,1,"{""cow"": ""found"", ""horse"": ""unsure""}",0
+a cow and a horse by a lake,2,"{""cow"": ""found"", ""horse"": ""unsure""}",0
+a cow and a horse by a lake,3,"{""cow"": ""found"", ""horse"": ""unsure""}",0
+a cow and a horse by a lake,4,"{""cow"": ""found"", ""horse"": ""missing""}",1
+a cow and a horse by a lake,5,"{""cow"": ""found"", ""horse"": ""unsure""}",0

@@ -1,0 +1,155 @@
+{
+ "note": "Real /recollect answers recorded on the demo laptop on 8 December 2026, each with its control. GET /recollect/recorded/<file> returns the stream as it was sent.",
+ "runs": [
+  {
+   "name": "smartwatch_p0_s1",
+   "file": "smartwatch_p0_s1.ndjson",
+   "object": "smartwatch",
+   "prompt": "a smartwatch on a desk",
+   "seed": 1,
+   "classifier": {
+    "id": "OBJ046",
+    "score": 0.7676
+   },
+   "detector": {
+    "id": "OBJ046",
+    "score": 0.8816,
+    "box": [
+     0.2045,
+     0.0609,
+     0.5771,
+     0.6867
+    ]
+   },
+   "control": {
+    "classifier": "OBJ048",
+    "detector": "OBJ015"
+   }
+  },
+  {
+   "name": "smartwatch_p1_s3",
+   "file": "smartwatch_p1_s3.ndjson",
+   "object": "smartwatch",
+   "prompt": "a photo of a smartwatch on a wooden table",
+   "seed": 3,
+   "classifier": {
+    "id": "OBJ046",
+    "score": 0.8547
+   },
+   "detector": {
+    "id": "OBJ046",
+    "score": 0.978,
+    "box": [
+     0.49,
+     0.3406,
+     0.7576,
+     0.8297
+    ]
+   },
+   "control": {
+    "classifier": "OBJ066",
+    "detector": null
+   }
+  },
+  {
+   "name": "smartwatch_p2_s5",
+   "file": "smartwatch_p2_s5.ndjson",
+   "object": "smartwatch",
+   "prompt": "a smartwatch in a living room",
+   "seed": 5,
+   "classifier": {
+    "id": "OBJ046",
+    "score": 0.8472
+   },
+   "detector": {
+    "id": "OBJ046",
+    "score": 0.9271,
+    "box": [
+     0.2152,
+     0.3934,
+     0.7096,
+     0.9646
+    ]
+   },
+   "control": {
+    "classifier": "OBJ055",
+    "detector": null
+   }
+  },
+  {
+   "name": "candle_p1_s1",
+   "file": "candle_p1_s1.ndjson",
+   "object": "candle",
+   "prompt": "a photo of a candle on a wooden table",
+   "seed": 1,
+   "classifier": {
+    "id": "OBJ037",
+    "score": 0.9312
+   },
+   "detector": {
+    "id": "OBJ037",
+    "score": 0.9343,
+    "box": [
+     0.5051,
+     0.3045,
+     0.7393,
+     0.6141
+    ]
+   },
+   "control": {
+    "classifier": "OBJ038",
+    "detector": null
+   }
+  },
+  {
+   "name": "tablefan_p2_s3",
+   "file": "tablefan_p2_s3.ndjson",
+   "object": "table fan",
+   "prompt": "a table fan in a living room",
+   "seed": 3,
+   "classifier": {
+    "id": "OBJ041",
+    "score": 0.8394
+   },
+   "detector": {
+    "id": "OBJ041",
+    "score": 0.9456,
+    "box": [
+     0.2703,
+     0.4459,
+     0.6279,
+     0.8484
+    ]
+   },
+   "control": {
+    "classifier": "OBJ044",
+    "detector": "OBJ067"
+   }
+  },
+  {
+   "name": "keyboard_p1_s0",
+   "file": "keyboard_p1_s0.ndjson",
+   "object": "keyboard",
+   "prompt": "a photo of a keyboard on a wooden table",
+   "seed": 0,
+   "classifier": {
+    "id": "OBJ012",
+    "score": 0.8767
+   },
+   "detector": {
+    "id": "OBJ012",
+    "score": 0.8396,
+    "box": [
+     0.202,
+     0.434,
+     0.8877,
+     0.8277
+    ]
+   },
+   "control": {
+    "classifier": "OBJ055",
+    "detector": null
+   }
+  }
+ ]
+}

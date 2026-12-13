@@ -1,0 +1,36 @@
+/* OurGlass landing intro, the real pour: one fixed layer over the page, never takes a click (pointer-events none).
+   A film of the glass's own engine, then a push into the noise plate; everything moves by transform and opacity only.
+   No blend modes, no masks, no filters. */
+#gIntro{position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden;contain:strict;opacity:1;transition:opacity .38s cubic-bezier(.4,0,.2,1)}
+#gIntro.out{opacity:0}
+#gIntro *{pointer-events:none}
+#gIntro #iBg{position:absolute;inset:0;background:#040607}
+#gIntro.lt #iBg{background:#EFECE6}
+#gIntro #iZm{position:absolute;inset:0;transform-origin:50% 45%;will-change:transform}
+#gIntro #iVid{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:.002;background:transparent;
+  /* a static clip that is not a rectangle (one corner cut by a pixel): the film is then drawn through a mask and can never be
+     handed to the system's video overlay, whose swap chain Windows rebuilds on every size change during the push */
+  clip-path:polygon(0 0,100% 0,100% 100%,1px 100%,0 calc(100% - 1px))}
+#gIntro #iNz{display:none}
+/* the brush step: the noise as a canvas over the page (it takes the pointer), wiped by the visitor; a small hint shows how */
+#gIntro #iCv{position:absolute;left:0;top:0;transform-origin:0 0;opacity:.002;will-change:transform,opacity;touch-action:none;cursor:crosshair}
+#gIntro.br{pointer-events:auto}
+#gIntro.br #iCv{opacity:1;pointer-events:auto}
+#gIntro.br #iZm,#gIntro.br #iBg{display:none}
+#gIntro.out,#gIntro.out *,#gIntro.fin,#gIntro.fin *{pointer-events:none!important}
+#gIntro.br.fin #iCv{opacity:0;transition:opacity .76s cubic-bezier(.4,0,.2,1)}
+#gIntro #iHint{position:absolute;left:50%;bottom:13%;display:flex;align-items:center;gap:11px;padding:9px 17px 9px 13px;border-radius:999px;
+  background:rgba(6,8,10,.66);color:#F4F6F5;font:500 11px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;
+  white-space:nowrap;transform:translateX(-50%);opacity:0;transition:opacity .45s}
+#gIntro #iHint i{display:block;width:13px;height:13px;border-radius:50%;border:1.5px solid #F4F6F5;animation:iSw 1.5s ease-in-out infinite alternate}
+@keyframes iSw{from{transform:translateX(-4px) scale(.92)}to{transform:translateX(5px) scale(1.06)}}
+#gIntro.br #iHint{opacity:1;transition-delay:.4s}
+#gIntro.br.hh #iHint,#gIntro.br.fin #iHint{opacity:0;transition-delay:0s}
+#gIntro #iSkip{position:absolute;right:20px;bottom:calc(18px + env(safe-area-inset-bottom,0px));font:500 11px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.16em;
+  text-transform:uppercase;color:rgba(244,246,245,.42);opacity:0;transition:opacity .6s}
+#gIntro.lt #iSkip{color:rgba(27,23,18,.45)}
+#gIntro.go #iSkip{opacity:1}
+
+#gIntro #iNz{background-image:url(noise-d.jpg)}
+#gIntro.lt #iNz{background-image:url(noise-l.jpg)}
+#gIntro #iHint{bottom:calc(15% + env(safe-area-inset-bottom,0px))}
