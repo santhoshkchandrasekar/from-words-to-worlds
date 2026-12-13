@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Time Travel Inside a Diffusion Model: When a Named Object Is Lost, and Rewinding to Save It"
+authors:
+  - family-names: Shurpali
+    given-names: Tanmayi
+    affiliation: Northeastern University
+  - family-names: Chandrasekar
+    given-names: Santhoshkumar
+    affiliation: Northeastern University
+  - family-names: Kale
+    given-names: Praniti Sunil
+    affiliation: Northeastern University
+  - family-names: Haladhi
+    given-names: Mukul Sridar
+    affiliation: Northeastern University
+date-released: 2026-12-12
+license: MIT
+repository-code: "https://github.com/tanmayi123/from-words-to-worlds"
+url: "https://ourglass.fly.dev"
+keywords:
+  - diffusion models
+  - stable diffusion
+  - object omission
+  - text-to-image
+  - sampling
+abstract: >-
+  When does Stable Diffusion 1.5 lose an object that a caption names, and can
+  going back to an earlier sampling step bring it back without losing the rest
+  of the picture? A course project for IE 7615 Deep Learning for AI at
+  Northeastern University, with OurGlass, a live demo of rewinding a painting.

@@ -1,135 +1,118 @@
 # Time Travel Inside a Diffusion Model
-### Watching, Rewinding and Changing Stable Diffusion While It Paints
 
-**IE 7615 Deep Learning for AI · Northeastern University, Boston, MA · Group 7**
+**When a named object is lost, and rewinding to save it**
 
-Tanmayi Shurpali · Santhoshkumar Chandrasekar · Praniti Sunil Kale · Mukul Sridar Haladhi
+Tanmayi Shurpali, Santhoshkumar Chandrasekar, Praniti Sunil Kale, Mukul Sridar Haladhi<br>
+IE 7615 Deep Learning for AI, Group 7 · Northeastern University, Boston · Fall 2026
 
-📄 **Proposal:** [milestone-1/proposal/IE7615_P2_M1_Group7_proposal.pdf](milestone-1/proposal/IE7615_P2_M1_Group7_proposal.pdf)
+[Final report](milestone-4/IE7615_P2_Final_Group7_report.pdf) · [Live demo](https://ourglass.fly.dev) · [Pre-registration](milestone-3/m3_preregistration.md)
 
-📄 **Milestone 2 report:** [milestone-2/report/IE7615_P2_M2_Group7_report.pdf](milestone-2/report/IE7615_P2_M2_Group7_report.pdf)
+<p align="center"><img src="assets/rewind-mirror.jpg" width="100%" alt="Three pictures of a car's side mirror. In the first the mirror shows an empty road; in the second and third a dog looks out of the mirror."></p>
 
-📄 **Milestone 3 report:** [milestone-3/report/IE7615_P2_M3_Group7_report.pdf](milestone-3/report/IE7615_P2_M3_Group7_report.pdf)
+<sub>COCO test caption "rear view mirror reflection showing a dog in the back seat", seed id 3. Left: Stable Diffusion 1.5 finishes the painting without the dog. Middle and right: the same painting kept up to step 8 of 30 and finished with fresh noise. Two of its six futures bring the dog back, and both stay close to the original (LPIPS 0.30 and 0.32).</sub>
 
----
+Ask Stable Diffusion for "a cat and a dog sleeping on a sofa" and it may paint two cats. The picture is clean and plausible, so nothing tells you the dog was dropped. This repository holds our study of that failure: when, during sampling, a named object is lost, and whether going back to an earlier step can bring it back without throwing away the rest of the picture.
 
-## I. Question
+We built a sampler that can stop Stable Diffusion 1.5 at any step and draw new continuations from there, and ran it on COCO captions over four milestones. Along the way we compared four ways of feeding text to the model, taught it four objects from our first course project, and built OurGlass, a live demo in which you watch a sentence being painted and then turn back time on it.
 
-A text-to-image model receives a whole sentence at once but paints it over many denoising steps, and it often leaves out an object the sentence names. We ask:
+## What we found
 
-1. **When** does each word get painted?
-2. Can a word that is about to be dropped be **seen coming**?
-3. Can **going back** to an earlier step save it without losing the rest of the picture?
-
-Earlier work shows that cross-attention maps fix an image's layout in the first steps, aggregates them into per-word heatmaps, and repairs neglected objects by boosting their attention or by resampling. To our knowledge, none of it measures, word by word and across a dataset, the step at which a word's position is settled or an object is lost, or what a repair costs the rest of the picture. We measure both on 2,000 COCO captions, test whether they predict which objects appear, and test repairs by rewinding the generation.
-
-## II. Dataset
-
-| | |
+| Finding | Evidence |
 |---|---|
-| Source | MS-COCO 2017 validation: 5,000 photos, 25,004 captions after cleaning; labels for 80 object categories |
-| Cleaning | whitespace repaired in 3,832 captions, 10 duplicates dropped, wording never edited; every caption fits CLIP's 77-token window |
-| Images | converted to RGB (10 were grayscale), center-cropped and resized to 512 × 512; the crop keeps 72% of an average frame; 42 photos with a short side under 256 px left out |
-| Splits (fixed seeds, disjoint) | 2,000 test pairs · 500 development pairs for choosing settings · 2,000 real photos as the FID/KID reference |
-| Stress prompts | 200 (word order, counting, colour binding, spatial, multi-object) |
-| Training data | a cleaned 3,000-image subset of the 118,287-image train2017 split for LoRA fine-tuning; train2017 captions for the connector's first stage |
+| Objects slip away early and gradually | A missing object returns in 49% [44, 55] of repaints from the starting noise and in 23% [18, 27] of futures that keep the first 12 of 30 steps. The step at which its attention settles is no better a point of no return than a shuffled step (p = 0.45 after Holm under our detectors, 0.64 under VQAScore). |
+| Rewinding keeps the picture, repainting does not | After 8 steps, 13.3% [10.2, 17.0] of futures fix the painting and keep the picture, against 0.1% [0.0, 0.3] when repainting from the starting noise. Six futures drawn after 12 steps give 44.6% of failing paintings at least one that is fixed and kept. |
+| Whether that is enough depends on the judge | We registered a bar: rewinding must bring the object back at least 60% as often as repainting. It does so 62% as often [54, 70] by the registered detectors, so the test fails, and 68% [61, 75] by VQAScore, which would pass. Where the detectors call an object missing and VQAScore calls it present, three of us labelling blind saw it in only 6 of 46 decided cases, so people side with the detectors. |
+| CLIP stays the text encoder | Stable Diffusion's own CLIP encoder scores FID 22.8, KID × 1000 of 4.16 [3.78, 4.66], IS 33.3 and CLIPScore 26.7 on 3,956 images, ahead of CLIP, BERT and T5 fed through a trained connector on every measure. |
+| The model can learn our own objects | One rank-8 LoRA per object makes our first project's classifier recognise the object in 95.2% of pictures, against 33.9% for the plain name (+61.4 points over 189 pairs). |
+| Guards help a live audience, at a cost | For the demo only, a negative prompt, Attend-and-Excite and up to two repaints raise the pass rate on 40 audience-style prompts from 70% to 85% (+15.0 points [4.2, 26.7], measured on the prompts the guards were built on) and the median picture takes 6.4 s instead of 3.7 s. Every other number on this page is the plain model. |
 
-## III. Model
+Brackets are 95% bootstrap intervals over captions. The hypotheses, tests and decision rules were written on November 30, 2026, before any test image was scored, and the [registered file](milestone-3/m3_preregistration.md) has not changed since (its sha256 begins `27df5e70`). Every departure from it is listed in the [dated note](milestone-3/m3_preregistration_note.md) and in the final report.
 
-- **Backbone:** pretrained **Stable Diffusion 1.5**, frozen except for LoRA adapters and the connector.
-- **Text encoder:** **CLIP ViT-L/14** turns each prompt into a 77 × 768 matrix. The UNet denoises a 64 × 64 × 4 latent over 20–50 steps, reading that matrix through cross-attention, and a VAE decodes the result.
-- **Our own sampling loop** controls classifier-free guidance, the DDPM and DDIM samplers, and attention recording.
-- **Word timing:** each word's cross-attention heatmap is recorded at every step. A word **commits** at the first step after which its heatmap stays correlated (Pearson r ≥ 0.8) with its final layout.
-- **Encoder comparison:** BERT and T5 (in place of GPT-2, see Milestone 2) reach the UNet through a connector with 77 learned query slots. It is trained first on captions to reproduce CLIP's states, then on image–caption pairs, with an identical CLIP connector as the control.
+<p align="center"><img src="assets/futures-curves.png" width="100%" alt="Two line charts against the rewind point. Left: the share of futures with the object present stays near 1 for found objects and falls from 0.49 to 0.23 for missing ones. Right: the share of futures that keep the picture rises from 0 to 0.92 while the share that bring the object back falls, and the share that do both rises to 0.20."></p>
 
-## IV. Evaluation
+<sub>Left: for each object, the share of its six futures in which it is present, by how many of the 30 steps were kept from the original. Right: for the 184 failing paintings, how often a future keeps the picture, brings the object back, or does both. Bands are 95% intervals over captions; points after step 8 are exploratory.</sub>
 
-- **Image quality:** FID, KID and Inception Score, each next to the score real photos get at the same sample size. Guidance and step-count sweeps trace the fidelity–diversity trade-off.
-- **Text alignment:** CLIPScore, object recall from two detectors of different design, and VQAScore for actions and relations where compute allows.
-- **Rigour:** settings are chosen on the development pairs only. Comparisons share captions and seeds, use three seeds for every headline comparison, and report bootstrap confidence intervals.
+## OurGlass, the live demo
+
+<p align="center"><img src="assets/ourglass.jpg" width="100%" alt="The OurGlass landing page: the headline Make your imagination time travel, a prompt box, and two rows of pictures painted by the model."></p>
+
+OurGlass is how we presented this work, and it is open to anyone at **[ourglass.fly.dev](https://ourglass.fly.dev)**. Type a sentence and Stable Diffusion 1.5 paints it in 30 steps while you watch, and the judge marks any named object that went missing. Then go back. Scroll through the steps, change the sentence from any step and carry on from there, or type `#fastforward` to draw six futures from one step and see which of them bring the object back. Paths lays out every branch of a sentence as one map, and Evaluation shows what the judge saw and how the whole study came out. A sentence that names one of our four objects can call the Eye, the classifier and detector from our first project, to read the picture.
+
+The page opens on a recorded run, so it works before any GPU is awake. The first live pour wakes one, which takes under a minute, and it sleeps again two minutes after the last pour. The guards from the table above sit behind a switch called Steady, which is off unless you turn it on, so a pour shows the model we measured. Phones get their own edition, and Build-lore, a short film and storyboard of how the project was made, opens from the landing page.
+
+[`ourglass/`](ourglass) holds the model server, the pages exactly as deployed and the deployment files, and explains how to run the demo on your own GPU.
+
+## How it works
+
+Every picture comes from Stable Diffusion 1.5 in half precision: DDIM with 30 steps and leading spacing, classifier-free guidance 7.5, 512 × 512 pixels, with the safety checker on. The starting noise for caption *i* under seed id *s* is drawn on the CPU from seed 100000·*s* + *i*, so a painting can be repeated exactly, and one shared generation script refuses to run under any other protocol file. On the laptop that made the Milestone 2 pictures it repaints them exactly, with a largest pixel difference of 0.
+
+To rewind a painting we keep it up to step *k* and finish it with DDIM at η = 1, which adds fresh noise at every remaining step. Each such continuation is a **future**. An object's committor *q(k)*, a term borrowed from statistical physics, is the share of its six futures from step *k* in which it is present. A future **fixes** a painting when every object it lost is present again, and **keeps** the picture when its LPIPS distance to the original is under 0.40.
+
+Whether an object is present is decided by the rule we checked against people in Milestone 2: Faster R-CNN at a score of 0.5 or OWL-ViT at 0.1. VQAScore with CLIP-FlanT5-XL is a second judge used only for evaluation, so no method is graded by a judge it was built on.
+
+The four text inputs are CLIP itself and CLIP, BERT and T5 each passed through a connector: a small transformer whose 77 learned query slots read the encoder's token states and write the 77 × 768 states the UNet expects. Each connector was trained for 8,000 steps on captions to reproduce CLIP's states.
+
+## Reproducing the results
+
+Everything here runs on one consumer GPU. We used an RTX 5070 laptop GPU (8 GB) with Python 3.11, PyTorch 2.11 and diffusers 0.42.1, plus free Colab and Kaggle T4s for part of the generation. COCO 2017 is downloaded by the scripts and is not stored in this repository. Each experiment folder has a README with its exact commands and versions.
+
+| Result | Code | Output |
+|---|---|---|
+| Generation protocol and caption sets | Milestone 2 [`protocol`](milestone-2/protocol) and [`splits`](milestone-2/splits) | protocol `m2-v1`, fixed caption splits |
+| Test images for the four text inputs | [`m3_generate.py`](milestone-3/exp1/scripts/m3_generate.py), run from [`m3_generate_v2.ipynb`](milestone-3/exp1/notebooks/m3_generate_v2.ipynb) | run and image [`logs`](milestone-3/logs) |
+| The three connectors, BERT and T5 images, noise schedules | [`milestone-3/exp2`](milestone-3/exp2) | [`exp2/results`](milestone-3/exp2/results) |
+| Development grid, guidance curves, final-model rule | [`milestone-3/exp3`](milestone-3/exp3) | [`exp3/results`](milestone-3/exp3/results) |
+| FID, KID, IS, CMMD, CLIPScore and recall (Table I) | [`milestone-3/exp4`](milestone-3/exp4) | [`exp4/results`](milestone-3/exp4/results) |
+| Futures and the four registered hypotheses | [`m3_futures.py`](milestone-3/exp1/scripts/m3_futures.py) | [`Results/m3_futures/summary.json`](milestone-3/exp1/Results/m3_futures/summary.json) |
+| The same readings under VQAScore | [`m3_vqa.py`](milestone-3/exp1/scripts/m3_vqa.py), [`m3_futures_vqa.py`](milestone-3/exp1/scripts/m3_futures_vqa.py), [`m3_h2_vqa.py`](milestone-3/exp1/scripts/m3_h2_vqa.py) | [`Results/m3_vqa`](milestone-3/exp1/Results/m3_vqa), including [`e2_h2_both_judges.json`](milestone-3/exp1/Results/m3_vqa/e2_h2_both_judges.json) |
+| How often the two judges agree | [`milestone-4/analysis`](milestone-4/analysis) | printed tables, quoted in the final report |
+| Our own objects through LoRA | [`m3_p1_lora.py`](milestone-3/exp1/scripts/m3_p1_lora.py) | [`Results/m3_p1_lora/summary.json`](milestone-3/exp1/Results/m3_p1_lora/summary.json) |
+| Stress prompts under the protocol | [`m3_stress.py`](milestone-3/exp1/scripts/m3_stress.py) | [`Results/m3_stress`](milestone-3/exp1/Results/m3_stress) |
+| People against the judges | [`milestone-4/human-check`](milestone-4/human-check) | [`audit_result.md`](milestone-4/human-check/labels/audit_result.md), [`audit2_result.md`](milestone-4/human-check/labels/audit2_result.md) |
+| The demo's guards | [`ourglass/server/robustness`](ourglass/server/robustness) | [`out/summary.md`](ourglass/server/robustness/out/summary.md) |
+
+Generated images, connector checkpoints, LoRA weights and scoring features are too large for git; each experiment's README says where they are (most on our shared Drive, the rest available from us on request). [`milestone-3/logs/manifest_sha256.csv`](milestone-3/logs/manifest_sha256.csv) lists the sha256 of every scoring file the reported numbers came from.
 
 ## Repository layout
 
-| Folder | Contents | Lead |
-|---|---|---|
-| `milestone-1/proposal/` | project proposal | all |
-| `milestone-1/exp1/` | data and text → embedding pipeline, attention recorder, commit measure, rewind loop and pilots | Santhoshkumar |
-| `milestone-1/exp2/` | LoRA fine-tuning; CLIP vs BERT through a connector | Mukul |
-| `milestone-1/exp3/` | evaluation sets, object labels, stress prompts, training-free encoder comparison, re-captioning study | Praniti |
-| `milestone-1/exp4/` | combined evaluation: FID/KID/IS against the real-photo floor, object judges calibrated on real photos, word timing under LoRA; initial training-subset run | Tanmayi |
-| `milestone-2/` | Measurement: the shared generation protocol, caption sets, merged generation and training logs, and the report ([README](milestone-2/README.md)) | all |
-| `milestone-2/exp1/` | word timing on 2,000 test captions; seeing a missing object coming (pre-registered, tested once on new paintings); human check of the judges | Santhoshkumar |
-| `milestone-2/exp2/` | noise schedules on DPM-Solver++ 2M; BERT connector, stage 1 | Mukul |
-| `milestone-2/exp3/` | stress-prompt benchmark; sampler and guidance grid | Praniti |
-| `milestone-2/exp4/` | guidance and step-count sweeps; the shared scoring code (FID, KID, IS, CLIPScore, both judges) | Tanmayi |
-| `milestone-3/` | Evaluation and intervention: four text inputs through one protocol, possible futures, the pre-registration and its dated note, merged logs, and the report ([README](milestone-3/README.md)) | all |
-| `milestone-3/exp1/` | the shared generation script; possible futures (when a missing object is lost, rewind or repaint); stress prompts under the protocol; VQAScore; our own objects through LoRA | Santhoshkumar |
-| `milestone-3/exp2/` | the three connectors; BERT and T5 test images; noise schedules under three seeds | Mukul |
-| `milestone-3/exp3/` | the development grid; guidance curves and panel; failure gallery; prompt and image grid | Praniti |
-| `milestone-3/exp4/` | encoder scoring (FID, KID, IS, CMMD, CLIPScore, recall); the real-photo reference; sample-size, sensitivity and caption-overlap checks | Tanmayi |
-| `milestone-4/` | Final report | |
+- [`milestone-1/`](milestone-1) The proposal, the data and text-to-embedding pipeline, the attention recorder, and pilots of rewinding, LoRA, connectors and evaluation.
+- [`milestone-2/`](milestone-2) Measurement: the shared generation protocol, word timing on 2,000 test captions, the early warning tested once on new paintings, sweeps and the scoring code. See its [README](milestone-2/README.md) and [report](milestone-2/report).
+- [`milestone-3/`](milestone-3) Evaluation and intervention: four text inputs through one protocol, the futures experiment, stress prompts, LoRA objects, the pre-registration and its dated note. See its [README](milestone-3/README.md) and [report](milestone-3/report).
+- [`milestone-4/`](milestone-4) The final report, the human check of the judges and the analyses added for the final report. See its [README](milestone-4/README.md).
+- [`ourglass/`](ourglass) The live demo: model server, web pages and deployment. See its [README](ourglass/README.md).
+- [`assets/`](assets) Pictures used on this page.
 
-Each experiment folder has its own README with what it tests, how to run it and its results.
+## Limitations and ethics
 
-## Milestone 1 results
+Everything here is one model with one sampler on COCO captions. A fix means our judges now find the object, not that a person would, and our check against people is small (60 paintings and 40 futures, three labellers). Six futures per rewind point make each object's committor coarse, and we tried only four rewind points. The connectors are first-stage only, trained to imitate CLIP, and the demo's guards were measured on the prompts they were built on. One registered comparison, an early-stopping watchdog against checking the finished picture, was not completed, and we report no result for it.
 
-| Check | Result |
+COCO's photos reflect who and what photographers chose to shoot, and Stable Diffusion 1.5 learned from web images with skews of their own; we did not audit the people in our pictures. The safety checker stayed on for every picture, and blacked-out pictures were counted, not quietly replaced. Rewinding makes it easier to keep a picture while changing what is in it, which could help produce misleading edits. OurGlass labels recorded runs as recorded and never shows a stand-in picture when a painting fails. The final report has the full reflection.
+
+## Team
+
+| Member | Led |
 |---|---|
-| Text → embedding | all 25,004 captions encoded and cached; images from the cache are pixel-identical to Stable Diffusion's own output |
-| Retrieval sanity check | CLIP ranks the correct photo first among all 5,000 for 35.5% of captions, top five for 59.9% (chance 0.02%) |
-| Generation | 30 steps, guidance 7.5, 3.0 s per image on a laptop RTX 5070; named objects usually appear, actions and relations mostly don't |
-| Development pilot | of 378 named objects, the 36 both detectors miss commit later than the 342 they find (median step 13 vs 5, AUROC 0.82) |
-| Rewind pilot | for 34 failures, a new seed brings the object back 85% of the time but never keeps the picture; going back to step 12 brings it back 41% of the time and keeps the picture for 35% |
-| Image quality (exp4) | FID vs real reference: real photos 77.1, base 91.1, LoRA 88.4; LoRA does not measurably change KID |
-| Object judges (exp4) | calibrated on real photos: the two detectors find 98.4% of named objects there, 93.8% in base SD images |
-| Other directions | LoRA gave a small CLIPScore gain; BERT trails CLIP without training; longer recaptions gave no detectable gain in objects drawn |
+| Tanmayi Shurpali | image-quality evaluation: the real-photo reference, the shared scoring code (FID, KID, IS, CMMD, CLIPScore, recall), the guidance and step-count sweeps, the calibration of the object judges on real photos, the encoder-comparison scoring and the sample-size checks |
+| Santhoshkumar Chandrasekar | the data and text pipeline, the attention recorder and commit measure, the shared generation script, the pre-registration, the rewinding experiment, the stress prompts under the protocol, VQAScore, OurGlass and the final report |
+| Praniti Sunil Kale | the evaluation sets, object labels and stress prompts, the training-free encoder comparison, the development grid, the guidance curves and panel, and the failure gallery |
+| Mukul Sridar Haladhi | LoRA fine-tuning, the three text-encoder connectors, the T5 test images and the noise-schedule comparison |
 
-## Milestone 2 results
+Each of us trained the LoRA for one of our own objects, and all four of us reviewed every result and wrote the reports together.
 
-All four members generated through one shared protocol (same captions, same starting noise, same judges, same log): 23,673 images in 47 runs. Intervals are 95% bootstrap intervals over captions.
+## Citation
 
-| Question | Result |
-|---|---|
-| Guidance and step count (exp4) | only guidance 3 lowers object recall detectably (−2.0 points); on 500 test captions, DDIM at 10 steps keeps recall (+0.0 points [−1.0, +1.0]) at 1.7 s per image instead of 4.7 s |
-| Noise schedule (exp2) | DPM-Solver++ 2M with leading spacing at 10 steps matches the 30-step DDIM anchor on recall and KID at 37% of the time |
-| Stress prompts (exp3) | colour binding passes 3%, multi-object 13%, spatial 21%, counting 29%; the usual failure is an object never drawn, and no sampler or guidance setting fixes it |
-| Text encoder (exp2) | the BERT connector reaches held-out loss 0.24 and cosine 0.90 to CLIP's states; T5 replaces GPT-2 as the third encoder |
-| When words are painted (exp1) | a word's commit step predicts whether its object goes missing (AUROC 0.68 under each of 3 seeds); only 26 of 196 lost objects are lost under every seed |
-| Seeing a missing object coming (exp1) | pre-registered, sealed, tested once on 2,553 new paintings: a 5-step draft after the first step scores AUROC 0.947 against a ceiling of 0.986 |
-| Are the judges right? (exp1) | 240 judge calls labelled blind by two of us: people agree 95% of the time (kappa 0.90); the rule's "missing" is right 97% of the time |
+```bibtex
+@misc{shurpali2026timetravel,
+  title        = {Time Travel Inside a Diffusion Model: When a Named Object
+                  Is Lost, and Rewinding to Save It},
+  author       = {Shurpali, Tanmayi and Chandrasekar, Santhoshkumar and
+                  Kale, Praniti Sunil and Haladhi, Mukul Sridar},
+  year         = {2026},
+  howpublished = {\url{https://github.com/tanmayi123/from-words-to-worlds}},
+  note         = {IE 7615 Deep Learning for AI, Northeastern University}
+}
+```
 
-## Milestone 3 results
+## Data, models and licences
 
-Four text inputs (CLIP, and CLIP, BERT and T5 each through a trained connector) through the shared protocol: 35,560 logged images, plus 6,816 futures, 2,400 stress-prompt pictures and 400 pictures of our own objects. Designs and decision rules were pre-registered before any test image was scored. Intervals are 95% bootstrap intervals over captions.
-
-| Question | Result |
-|---|---|
-| How many images, and is that enough? (exp4) | 3,956 per model against 10,000 real photos; three of five sample-size checks pass, the other two on a tie; CLIP is best (FID 22.8, KID × 1000 4.16 [3.78, 4.66], IS 33.3) and T5 worst (24.6, 5.02 [4.63, 5.52], 31.2) |
-| Which text encoder? (exp2, exp4) | CLIP: the connector alone costs 2.0 points of object recall [0.5, 3.5]; behind it BERT and T5 show no recall difference but follow the whole caption less well (CLIPScore −1.16 and −1.06, VQAScore −0.050 and −0.031); the pre-registered rule keeps CLIP |
-| Guidance and schedules (exp3, exp2) | all four models respond to guidance alike: recall rises 2.5 to 4.6 points from 3 to 7.5 and stops rising at 12 while KID worsens; under three seeds only trailing spacing is clearly worse (KID × 1000 6.87 [6.28, 8.05] against 4.91 [4.49, 5.87] for leading) |
-| When is a missing object lost for good? (exp1) | gradually: it comes back in 0.49 [0.44, 0.55] of repaints and in 0.23 [0.18, 0.27] of futures that keep the first 12 of 30 steps; the commit step is not a point of no return (p = 0.23) |
-| Rewind or repaint? (exp1) | after 8 steps 13.3% [10.2, 17.0] of futures fix the painting and keep the picture, against 0.1% for repainting; the pre-registered 60% bar on bringing objects back is missed by the Milestone 2 judges (62% [54, 70]) and cleared by VQAScore (68% [61, 75]) |
-| Our own objects (exp1) | a LoRA per object makes our first project's classifier recognise it in 95.2% of pictures against 33.9% for the plain name (+61.4 points [46.7, 74.1]) |
-
-## V. Plan
-
-| Milestone | Focus |
-|---|---|
-| **2: Measurement** | commit steps on all 2,000 test captions; image-quality baseline; sweeps of guidance, step count and sampler; train the connector's first stage so BERT and GPT-2 can drive the model |
-| **3: Intervention** | rewind a painting to find when a missing object is lost for good, and whether going back saves it better than repainting from a new seed; the Rewind viewer; text encoders through the connector; LoRA to paint objects from our first course project, judged by that project's classifier |
-| **4: Final report** | full evaluation; ethics (biases inherited from COCO and the model's training data, and misuse of tools that paint specific real objects) |
-
-## VI. Team
-
-Each member leads one area, and all four review every result and write the reports.
-
-| Member | Leads |
-|---|---|
-| **Tanmayi Shurpali** | image-quality evaluation (FID, KID, Inception Score against the real-photo floor), the guidance and step-count sweeps, and calibrating the object judges on real photos |
-| **Santhoshkumar Chandrasekar** | the data and text-to-embedding pipeline, the attention recorder and commit measure, and the rewind loop with its experiments and the Rewind viewer |
-| **Praniti Sunil Kale** | the evaluation sets, object labels and stress prompts, and the training-free encoder comparison |
-| **Mukul Sridar Haladhi** | LoRA fine-tuning, the encoder connector, and painting objects from our first course project |
-
-## Running the code
-
-Notebooks run on a free Google Colab T4 GPU (*Runtime → Change runtime type → T4 GPU → Run all*) and download COCO and the model weights themselves. COCO data is not stored in this repo: annotations are CC BY 4.0, and images keep their Flickr licences and are used for research only.
+The code we wrote is under the [MIT licence](LICENSE). Everything we use from others keeps its own terms. COCO images and captions are not stored here: COCO's annotations are CC BY 4.0, and its images keep their Flickr licences and are used for research only. Stable Diffusion 1.5 is used under the CreativeML OpenRAIL-M licence, OWL-ViT, Faster R-CNN, CLIP, BERT, T5 and CLIP-FlanT5 under their own licences, the LoRA training script in [`milestone-3/exp1/third_party`](milestone-3/exp1/third_party) keeps its Apache 2.0 header, and the fonts inside the OurGlass pages are under the SIL Open Font License 1.1. The photos of our own objects come from our first course project and stay private.
