@@ -3,8 +3,9 @@
 # ${OURGLASS_GATE_KEY} from the machine's environment when it starts (Fly secrets), so neither is in git.
 
 limit_req_zone $http_fly_client_ip zone=og_pour:10m rate=6r/m;     # GPU calls: one every 10 s, burst 4
-limit_req_zone $http_fly_client_ip zone=og_any:10m  rate=120r/m;
+limit_req_zone $http_fly_client_ip zone=og_any:10m  rate=1200r/m;   # static files only: a phone load is ~46 requests, and campus wifi shares one IP (Dec 13)
 limit_req_zone $http_fly_client_ip zone=og_score:10m rate=120r/m;  # scoring: a six view sends 7 calls in 5 s
+limit_req_zone $http_fly_client_ip zone=og_warm:10m rate=12r/m;   # waking the GPU: its own budget, so page assets never use it up (Dec 13)
 
 server {
     listen 8080;
@@ -47,7 +48,7 @@ server {
 
     # waking the GPU and scoring pictures are not pours: their own limits, and /score carries pictures
     location = /warm {
-        limit_req zone=og_any burst=30 nodelay;
+        limit_req zone=og_warm burst=6 nodelay;
         limit_req_status 429;
         include /etc/nginx/conf.d/og_proxy.inc;
     }
@@ -66,7 +67,8 @@ server {
     }
 
     location / {
-        limit_req zone=og_any burst=60 nodelay;
+        limit_req zone=og_any burst=600 nodelay;
+        limit_req_status 429;
         try_files $uri =404;
     }
 }
